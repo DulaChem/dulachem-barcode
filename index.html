@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VIJALI (DULACHEM) — Smart Batch & GS1 Barcode Studio</title>
+  <title>DULACHEM — භාණ්ඩ නාමාවලිය සහ ලේබල් සැකසුම | Product Catalog & Barcode Sticker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -616,7 +616,7 @@
       background: #fff;
       border: 1px solid #94a3b8;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
-      padding: 14px;
+      padding: 10px;
       aspect-ratio: 210 / 297;
       display: flex;
       flex-direction: column;
@@ -638,7 +638,7 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(8, 1fr);
+      grid-template-rows: repeat(10, 1fr);
       border-top: 1px dashed #64748b;
       border-left: 1px dashed #64748b;
     }
@@ -646,7 +646,7 @@
     .sticker-cell {
       border-right: 1px dashed #64748b;
       border-bottom: 1px dashed #64748b;
-      padding: 2px 4px;
+      padding: 1.5px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -654,7 +654,7 @@
       text-align: center;
       overflow: hidden;
       background: #fff;
-      gap: 0.5px;
+      gap: 0.2px;
     }
 
     .sticker-cell.empty {
@@ -697,9 +697,9 @@
 
     .st-barcode-img {
       width: 94%;
-      max-height: 36%;
+      max-height: 39%;
       object-fit: contain;
-      margin: 1px 0;
+      margin: 1px 0 0.5px;
     }
 
     .st-human {
@@ -731,20 +731,82 @@
       color: var(--text-muted);
       margin-top: 28px;
     }
+  
+    .mode-switcher-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mode-btn-card {
+      background: #ffffff;
+      border: 2px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.18s ease;
+    }
+    .mode-btn-card.active {
+      border-color: var(--brand-teal);
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.18);
+    }
+    .mode-btn-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+    }
+    .mode-btn-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .vertical-cat-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 560px;
+    }
+    .cat-saved-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .cat-saved-row-main {
+      flex: 1;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
 
 <header>
   <div class="brand-title">
-    <div class="brand-emblem">V</div>
+    <div class="brand-emblem">D</div>
     <div class="brand-text">
-      <h1>VIJALI (DULACHEM) <span class="brand-pill">SMART SETS</span></h1>
-      <span>Common Company & GS1 • Independent Product Sets (24 Stickers / A4)</span>
+      <h1>DULACHEM <span class="brand-pill">SMART SETS</span></h1>
+      <span>භාණ්ඩ නාමාවලිය සහ ලේබල් සැකසුම • Product Catalog &amp; Barcode Sticker</span>
     </div>
   </div>
   <button id="headerModeBtn" class="btn-ghost" onclick="toggleAdminModal()">Admin Login</button>
 </header>
+
+  <div id="lockedCustomerBanner" class="hidden" style="background:linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%); border-bottom:1.5px solid #f59e0b; padding:8px 20px; text-align:center; font-size:0.82rem; font-weight:800; color:#78350f;">
+    🔒 Locked Customer Brand: <span id="lockedCustomerBannerName"></span>
+  </div>
 
 <div class="container">
 
@@ -821,6 +883,88 @@
   <!-- CLIENT BARCODE GENERATOR -->
   <div id="clientView">
 
+    <div class="mode-switcher-bar" id="mainPageSwitcher">
+      <button type="button" class="mode-btn-card active" id="btnPageCategory" onclick="switchAppPage('category')">
+        <span class="mode-btn-title">📚 1. Product Category & Price</span>
+        <span class="mode-btn-sub">Add items, update prices & export sheet PDF</span>
+      </button>
+      <button type="button" class="mode-btn-card" id="btnPageBarcode" onclick="switchAppPage('barcode')">
+        <span class="mode-btn-title">🏷️ 2. Barcode Generator (A4)</span>
+        <span class="mode-btn-sub">Create 30-sticker A4 sheets & PDF</span>
+      </button>
+    </div>
+
+  <!-- 0. PRODUCT CATALOG -->
+  <div id="catalogView" class="card">
+    <div class="card-header">
+      <h2>📚 Product Category & Price <span class="badge">Items, Prices & Codes Master</span></h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-outline" style="padding:7px 12px; font-size:0.78rem;" onclick="downloadCatalogSupermarketPDF()">📋 Download Supermarket / Catalog PDF</button>
+        <button type="button" class="btn-mini" onclick="resetDefaultCatalog()">Reset Sample Items</button>
+      </div>
+    </div>
+    <p class="section-desc">
+      Add your products and sizes here once (for example, <strong>Mango Powder</strong>, <strong>Mango Slices</strong>, <strong>Pineapple</strong> with <strong>100g, 250g, 1kg</strong> or <strong>ml / L</strong> and packaging). When creating stickers below, pick the item from the first dropdown and its size/packaging from the second dropdown.
+    </p>
+
+    <div class="vertical-cat-form">
+      <input type="hidden" id="editingCatalogId" value="" />
+      <div class="field">
+        <label for="catItemName">1. Item / Product Name <span class="req-star">*</span></label>
+        <input type="text" id="catItemName" placeholder="Type item name (e.g., Mango Powder / Mango Slices)" oninput="updateCatalogAutoCodePreview()" />
+      </div>
+      <div class="field">
+        <label for="catPkg">2. Packaging Type</label>
+        <select id="catPkg" onchange="updateCatalogAutoCodePreview()">
+          <option value="Pouch">Pouch</option>
+          <option value="Packet">Packet</option>
+          <option value="Bottle">Bottle</option>
+          <option value="Box">Box</option>
+          <option value="Jar">Jar</option>
+          <option value="Can">Can</option>
+          <option value="Sachet">Sachet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="catAmount">3. Size / Amount & Unit</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="catAmount" placeholder="e.g., 100 / 250 / 1" oninput="updateCatalogAutoCodePreview()" style="flex:1.3;" />
+          <select id="catUnit" onchange="updateCatalogAutoCodePreview()" style="flex:0.7; min-width:74px;">
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="L">L</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="catPrice">4. Price (Editable anytime)</label>
+        <input type="text" id="catPrice" placeholder="e.g., Rs. 450" />
+      </div>
+      <div class="field">
+        <label for="catGs1">5. Auto Code / GS1 <span class="opt-tag">(Auto • Clear & enter real GS1 later)</span></label>
+        <div class="input-with-clear">
+          <input type="text" id="catGs1" data-manual-gs1="false" style="font-family:'JetBrains Mono', monospace; font-weight:700; color:#0f172a;" placeholder="Auto-generated" oninput="this.dataset.manualGs1='true'; syncCatalogGs1Edit();" />
+          <button type="button" class="clear-btn" onclick="clearCatalogGs1ToAuto();" title="Clear & regenerate auto code">×</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="catalogRepeatAlert" class="error-msg hidden" style="margin-top:8px;"></div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center;">
+      <button type="button" class="btn btn-primary" id="saveCatalogBtn" onclick="addCatalogEntryFromForm()">+ Save Item</button>
+      <button type="button" class="btn btn-outline" onclick="switchAppPage('barcode')">➡️ Go to Barcode Generator</button>
+      <span id="catalogCountLabel" style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;"></span>
+    </div>
+
+    <div id="catalogListContainer" style="margin-top:16px; display:flex; flex-direction:column; gap:8px; max-width:680px;"></div>
+  </div>
+
+    <div id="barcodeSection" class="hidden">
+    <div style="margin-bottom:12px;">
+      <button type="button" class="btn btn-outline" onclick="switchAppPage('category')">⬅️ Back to Product Category & Price</button>
+    </div>
     <!-- 1. COMMON BRAND & GS1 BARCODE -->
     <div class="card">
       <div class="card-header">
@@ -834,7 +978,7 @@
       <div class="form-grid">
         <div class="field">
           <label for="companyName">Company / Brand Name <span class="req-star">*</span> <span class="opt-tag">(Common • Locked)</span></label>
-          <input type="text" id="companyName" class="locked-company" readonly tabindex="-1" value="VIJALI (DULACHEM)" />
+          <input type="text" id="companyName" class="locked-company" readonly tabindex="-1" value="DULACHEM" />
         </div>
 
         <div class="field">
@@ -866,7 +1010,7 @@
     <div class="card">
       <div class="card-header">
         <h2>📦 Product Items / Sets (Independent Price, Weight, Pack, MFG & EXP)</h2>
-        <span class="badge">24 Stickers / A4 Page</span>
+        <span class="badge">30 Stickers / A4 Page</span>
       </div>
       <p class="section-desc">
         Click <strong>+ Add Another Item</strong> to keep adding items down the page. Each item has its own <strong>Price, Weight, Packaging Type (Pouch, Packet, Bottle, Box), MFG Date, EXP Date, Batch No, and Sticker Qty</strong>.
@@ -951,17 +1095,18 @@
     <div class="card">
       <div class="card-header">
         <h2>🖨️ Live A4 Print Sheet Preview</h2>
-        <span class="badge">210 × 297 mm • 3×8 (24 / Page)</span>
+        <span class="badge">210 × 297 mm • 3×10 (30 / Page)</span>
       </div>
       <p class="section-desc">
-        Every A4 sheet holds up to <strong>24 stickers (3 columns × 8 rows)</strong>. Additional stickers automatically flow onto Page 2, Page 3, and so on in both preview and PDF export.
+        Every A4 sheet holds up to <strong>30 stickers (3 columns × 10 rows)</strong>. Additional stickers automatically flow onto Page 2, Page 3, and so on in both preview and PDF export.
       </p>
       <div id="previewContainer" class="preview-wrapper" style="text-align:center;"></div>
+    </div>
     </div>
   </div>
 
   <div class="footer-note">
-    <strong>VIJALI (DULACHEM)</strong> Commercial Barcode Studio • WhatsApp Support: <strong>070 40 40 776</strong> (+94 70 404 0776)
+    <strong>DULACHEM</strong> — භාණ්ඩ නාමාවලිය සහ ලේබල් සැකසුම (Product Catalog &amp; Barcode Sticker) • WhatsApp Support: <strong>070 40 40 776</strong> (+94 70 404 0776)
   </div>
 </div>
 
@@ -975,17 +1120,18 @@
 
   const A4_WIDTH_MM = 210;
   const A4_HEIGHT_MM = 297;
-  const MARGIN_MM = 9;
+  const MARGIN_X_MM = 5;
+  const MARGIN_Y_MM = 5;
   const COLS = 3;
-  const ROWS = 8;
+  const ROWS = 10;
   const STICKERS_PER_PAGE = COLS * ROWS;
-  const STICKER_W_MM = (A4_WIDTH_MM - 2 * MARGIN_MM) / COLS;
-  const STICKER_H_MM = (A4_HEIGHT_MM - 2 * MARGIN_MM) / ROWS;
+  const STICKER_W_MM = (A4_WIDTH_MM - 2 * MARGIN_X_MM) / COLS;
+  const STICKER_H_MM = (A4_HEIGHT_MM - 2 * MARGIN_Y_MM) / ROWS;
 
   const PACKAGING_OPTIONS = ["Pouch", "Packet", "Bottle", "Box", "Jar", "Can", "Sachet"];
 
   let isAdminAuthenticated = false;
-  let lockedCompanyState = "VIJALI (DULACHEM)";
+  let lockedCompanyState = "DULACHEM";
   let variantIdCounter = 0;
   const barcodeImageCache = {};
 
@@ -1011,6 +1157,450 @@
     return `${yyyy}-${mm}-${dd}`;
   }
 
+
+  const PRODUCT_CATALOG_KEY = "vijali_dulachem_product_catalog_v1";
+
+  function getDefaultCatalogItems() {
+    return [
+      { id: "c1", product: "Mango Powder", pkg: "Pouch", amount: "100", unit: "g", price: "Rs. 450", gs1: "" },
+      { id: "c2", product: "Mango Powder", pkg: "Pouch", amount: "250", unit: "g", price: "Rs. 980", gs1: "" },
+      { id: "c3", product: "Mango Slices", pkg: "Packet", amount: "100", unit: "g", price: "Rs. 420", gs1: "" },
+      { id: "c4", product: "Mango Slices", pkg: "Box", amount: "500", unit: "g", price: "Rs. 1,850", gs1: "" },
+      { id: "c5", product: "Pineapple", pkg: "Pouch", amount: "200", unit: "g", price: "Rs. 520", gs1: "" },
+      { id: "c6", product: "Pineapple", pkg: "Jar", amount: "1", unit: "kg", price: "Rs. 2,200", gs1: "" }
+    ];
+  }
+
+  function deduplicateCatalogList(list) {
+    const seen = new Set();
+    const unique = [];
+    for (const item of (list || [])) {
+      const k = makeItemCatalogKey(item.product, item.pkg, item.amount, item.unit);
+      if (k && seen.has(k)) continue;
+      if (k) seen.add(k);
+      if (!item.gs1) {
+        item.gs1 = generateAutoItemNumber(item.product, item.pkg, item.amount, item.unit, unique);
+      }
+      unique.push(item);
+    }
+    return unique;
+  }
+
+  function loadProductCatalog() {
+    try {
+      const raw = localStorage.getItem(PRODUCT_CATALOG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const deduped = deduplicateCatalogList(parsed);
+          return deduped;
+        }
+      }
+      const defaults = getDefaultCatalogItems();
+      localStorage.setItem(PRODUCT_CATALOG_KEY, JSON.stringify(defaults));
+      return defaults;
+    } catch (e) {
+      return getDefaultCatalogItems();
+    }
+  }
+
+  function saveProductCatalog(items) {
+    try {
+      localStorage.setItem(PRODUCT_CATALOG_KEY, JSON.stringify(items));
+    } catch (e) {
+      console.error("Failed to save product catalog", e);
+    }
+  }
+
+  function resetDefaultCatalog() {
+    const defaults = getDefaultCatalogItems();
+    saveProductCatalog(defaults);
+    renderCatalogList();
+    refreshAllItemCatalogSelectors();
+  }
+
+  function getCompanyTwoLetterPrefix(companyName) {
+    const words = String(companyName || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9\s]+/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (words.length >= 2) {
+      return (words[0][0] + words[1][0]).replace(/[^A-Z0-9]/g, "X");
+    }
+    const letters = (words[0] || "XX").replace(/[^A-Z0-9]/g, "");
+    if (letters.length >= 2) {
+      return letters[0] + letters[letters.length - 1];
+    }
+    return (letters + "X").slice(0, 2);
+  }
+
+  function generateAutoItemNumber(product, pkg, amount, unit, existingCatalog) {
+    const prefix = getCompanyTwoLetterPrefix(lockedCompanyState);
+    const cleanProd = (product || "ITEM").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 6) || "ITEM";
+    const cleanPkg = (pkg || "PCH").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 3) || "PCH";
+    const cleanAmt = String(amount || "0").trim().replace(/[^A-Z0-9.]+/g, "") || "0";
+    const cleanUnit = (unit || "g").trim().toUpperCase();
+    const seq = String((existingCatalog ? existingCatalog.length : 0) + 1).padStart(3, "0");
+    return `${prefix}-${cleanProd}-${cleanPkg}-${cleanAmt}${cleanUnit}-${seq}`;
+  }
+
+
+  function clearCatalogGs1ToAuto() {
+    const gs1El = document.getElementById("catGs1");
+    if (!gs1El) return;
+    gs1El.value = "";
+    gs1El.dataset.manualGs1 = "false";
+    updateCatalogAutoCodePreview();
+  }
+
+  function syncCatalogGs1Edit() {
+    const nameEl = document.getElementById("catItemName");
+    const pkgEl = document.getElementById("catPkg");
+    const amtEl = document.getElementById("catAmount");
+    const unitEl = document.getElementById("catUnit");
+    const gs1El = document.getElementById("catGs1");
+    const product = (nameEl?.value || "").trim();
+    const pkg = pkgEl?.value || "Pouch";
+    const amount = (amtEl?.value || "100").trim() || "100";
+    const unit = unitEl?.value || "g";
+    const key = makeItemCatalogKey(product, pkg, amount, unit);
+    if (key && gs1El && gs1El.value.trim()) {
+      saveGs1ToRegistry(key, gs1El.value.trim());
+      refreshAllCatalogDropdowns();
+    }
+  }
+
+  function editCatalogEntryGs1(entryId) {
+    const catalog = loadProductCatalog();
+    const entry = catalog.find(c => c.id === entryId);
+    if (!entry) return;
+    const sizeText = formatWeightWithUnit(entry.amount, entry.unit);
+    const nextCode = prompt(
+      `Enter real GS1 number for ${entry.product} (${entry.pkg} • ${sizeText}):`,
+      entry.gs1 || ""
+    );
+    if (nextCode === null) return;
+    entry.gs1 = nextCode.trim();
+    saveProductCatalog(catalog);
+    const key = makeItemCatalogKey(entry.product, entry.pkg, entry.amount, entry.unit);
+    if (key) {
+      saveGs1ToRegistry(key, entry.gs1);
+    }
+    renderCatalogList();
+    refreshAllCatalogDropdowns();
+    renderAll();
+  }
+
+  function updateCatalogAutoCodePreview() {
+    const nameEl = document.getElementById("catItemName");
+    const pkgEl = document.getElementById("catPkg");
+    const amtEl = document.getElementById("catAmount");
+    const unitEl = document.getElementById("catUnit");
+    const gs1El = document.getElementById("catGs1");
+    const alertEl = document.getElementById("catalogRepeatAlert");
+
+    if (alertEl) alertEl.classList.add("hidden");
+
+    const product = (nameEl?.value || "").trim();
+    const pkg = pkgEl?.value || "Pouch";
+    const amount = (amtEl?.value || "100").trim() || "100";
+    const unit = unitEl?.value || "g";
+    const catalog = loadProductCatalog();
+
+    if (!product) {
+      if (gs1El) gs1El.value = "";
+      return;
+    }
+
+    const key = makeItemCatalogKey(product, pkg, amount, unit);
+    const duplicate = catalog.find(item => makeItemCatalogKey(item.product, item.pkg, item.amount, item.unit) === key);
+    if (duplicate) {
+      if (gs1El) gs1El.value = duplicate.gs1 || "";
+      if (alertEl) {
+        alertEl.textContent = `⚠️ Item repeat (${product} • ${pkg} • ${amount}${unit}) — already exists in Product Catalog!`;
+        alertEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    if (gs1El && gs1El.dataset.manualGs1 !== "true") {
+      gs1El.value = generateAutoItemNumber(product, pkg, amount, unit, catalog);
+    }
+  }
+
+
+  function switchAppPage(pageName) {
+    const catCard = document.getElementById("catalogView");
+    const barSec = document.getElementById("barcodeSection");
+    const btnCat = document.getElementById("btnPageCategory");
+    const btnBar = document.getElementById("btnPageBarcode");
+
+    if (pageName === "barcode") {
+      if (catCard) catCard.classList.add("hidden");
+      if (barSec) barSec.classList.remove("hidden");
+      if (btnCat) btnCat.classList.remove("active");
+      if (btnBar) btnBar.classList.add("active");
+      refreshAllItemCatalogSelectors();
+      renderAll();
+    } else {
+      if (catCard) catCard.classList.remove("hidden");
+      if (barSec) barSec.classList.add("hidden");
+      if (btnCat) btnCat.classList.add("active");
+      if (btnBar) btnBar.classList.remove("active");
+      renderCatalogList();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function loadCatalogEntryIntoForm(entryId) {
+    const catalog = loadProductCatalog();
+    const entry = catalog.find(c => c.id === entryId);
+    if (!entry) return;
+
+    document.getElementById("editingCatalogId").value = entry.id;
+    document.getElementById("catItemName").value = entry.product || "";
+    document.getElementById("catPkg").value = entry.pkg || "Pouch";
+    document.getElementById("catAmount").value = entry.amount || "";
+    document.getElementById("catUnit").value = entry.unit || "g";
+    document.getElementById("catPrice").value = entry.price || "";
+
+    const gs1El = document.getElementById("catGs1");
+    if (gs1El) {
+      gs1El.value = entry.gs1 || "";
+      gs1El.dataset.manualGs1 = entry.gs1 ? "true" : "false";
+    }
+    const saveBtn = document.getElementById("saveCatalogBtn");
+    if (saveBtn) saveBtn.textContent = "💾 Update Item & Price";
+    const alertEl = document.getElementById("catalogRepeatAlert");
+    if (alertEl) alertEl.classList.add("hidden");
+    document.getElementById("catItemName").focus();
+  }
+
+  function addCatalogEntryFromForm() {
+    const nameEl = document.getElementById("catItemName");
+    const pkgEl = document.getElementById("catPkg");
+    const amtEl = document.getElementById("catAmount");
+    const unitEl = document.getElementById("catUnit");
+    const priceEl = document.getElementById("catPrice");
+    const gs1El = document.getElementById("catGs1");
+    const alertEl = document.getElementById("catalogRepeatAlert");
+
+    const product = (nameEl?.value || "").trim();
+    if (!product) {
+      alert("Please type an Item / Product Name (e.g., Mango Powder or Mango Slices).");
+      nameEl?.focus();
+      return;
+    }
+
+    const pkg = pkgEl?.value || "Pouch";
+    const amount = (amtEl?.value || "100").trim() || "100";
+    const unit = unitEl?.value || "g";
+    const price = (priceEl?.value || "").trim();
+    const catalog = loadProductCatalog();
+
+    const editIdEl = document.getElementById("editingCatalogId");
+    const editId = (editIdEl?.value || "").trim();
+    const key = makeItemCatalogKey(product, pkg, amount, unit);
+    const duplicate = catalog.find(item => item.id !== editId && makeItemCatalogKey(item.product, item.pkg, item.amount, item.unit) === key);
+    if (duplicate) {
+      if (alertEl) {
+        alertEl.textContent = `⚠️ Item repeat (${product} • ${pkg} • ${amount}${unit}) — already exists in Product Catalog! Duplicate removed/blocked.`;
+        alertEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    const typedGs1 = (gs1El?.value || "").trim();
+    const finalCode = typedGs1 || generateAutoItemNumber(product, pkg, amount, unit, catalog);
+
+    if (editId) {
+      const idx = catalog.findIndex(item => item.id === editId);
+      if (idx !== -1) {
+        catalog[idx] = {
+          ...catalog[idx],
+          product,
+          pkg,
+          amount,
+          unit,
+          price,
+          gs1: finalCode
+        };
+      }
+      if (editIdEl) editIdEl.value = "";
+      const saveBtn = document.getElementById("saveCatalogBtn");
+      if (saveBtn) saveBtn.textContent = "+ Save Item";
+    } else {
+      catalog.push({
+        id: "cat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        product,
+        pkg,
+        amount,
+        unit,
+        price,
+        gs1: finalCode
+      });
+    }
+    const autoCode = finalCode;
+
+    if (key) saveGs1ToRegistry(key, autoCode);
+
+    saveProductCatalog(catalog);
+    nameEl.value = "";
+    amtEl.value = "";
+    priceEl.value = "";
+    if (gs1El) gs1El.value = "";
+    if (alertEl) alertEl.classList.add("hidden");
+    renderCatalogList();
+    refreshAllItemCatalogSelectors();
+  }
+
+  function deleteCatalogEntry(entryId) {
+    const catalog = loadProductCatalog().filter(item => item.id !== entryId);
+    saveProductCatalog(catalog);
+    renderCatalogList();
+    refreshAllItemCatalogSelectors();
+  }
+
+  function renderCatalogList() {
+    const listEl = document.getElementById("catalogListContainer");
+    const countEl = document.getElementById("catalogCountLabel");
+    if (!listEl) return;
+
+    const catalog = loadProductCatalog();
+    const uniqueNames = Array.from(new Set(catalog.map(c => c.product)));
+    if (countEl) {
+      countEl.textContent = `${uniqueNames.length} Items • ${catalog.length} Size/Pack Entries`;
+    }
+
+    listEl.innerHTML = catalog.map((entry, i) => {
+      const sizeText = formatWeightWithUnit(entry.amount, entry.unit);
+      const codeInfo = entry.gs1 ? ` • ${entry.gs1}` : "";
+      const priceText = entry.price ? ` • ${entry.price}` : "";
+      return `
+        <div class="cat-saved-row">
+          <div class="cat-saved-row-main" onclick="loadCatalogEntryIntoForm('${escapeAttr(entry.id)}')" title="Tap to edit price or item details">
+            <div style="font-weight:800; font-size:0.88rem; color:#0f172a;">${i + 1}. ${escapeAttr(entry.product)} <span style="font-weight:600; color:#475569;">(${escapeAttr(entry.pkg)} • ${escapeAttr(sizeText)})</span></div>
+            <div style="font-size:0.76rem; color:#0f766e; font-weight:700;">Tap to edit${escapeAttr(priceText)}${escapeAttr(codeInfo)}</div>
+          </div>
+          <button type="button" class="btn-danger-sm" onclick="deleteCatalogEntry('${escapeAttr(entry.id)}')" title="Delete item">Remove</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function getCatalogItemNameOptionsHtml(selectedProduct = "") {
+    const catalog = loadProductCatalog();
+    const names = Array.from(new Set(catalog.map(c => c.product)));
+    const opts = [`<option value="">1. Select Item from Catalog...</option>`];
+    const normSel = (selectedProduct || "").trim().toLowerCase();
+    names.forEach(name => {
+      const isMatch = normSel && name.toLowerCase() === normSel;
+      opts.push(`<option value="${escapeAttr(name)}" ${isMatch ? "selected" : ""}>${escapeAttr(name)}</option>`);
+    });
+    return opts.join("");
+  }
+
+  function getCatalogSizeOptionsHtml(selectedProduct = "", selectedEntryId = "") {
+    const catalog = loadProductCatalog();
+    const normProd = (selectedProduct || "").trim().toLowerCase();
+    const matching = normProd
+      ? catalog.filter(c => c.product.toLowerCase() === normProd)
+      : catalog;
+
+    const opts = [`<option value="">2. Select Size / Pack...</option>`];
+    matching.forEach(entry => {
+      const sizeStr = formatWeightWithUnit(entry.amount, entry.unit);
+      const text = `${entry.pkg} • ${sizeStr}${entry.price ? ` • ${entry.price}` : ""}`;
+      opts.push(`<option value="${escapeAttr(entry.id)}" ${entry.id === selectedEntryId ? "selected" : ""}>${escapeAttr(text)}</option>`);
+    });
+    return opts.join("");
+  }
+
+  function refreshAllItemCatalogSelectors() {
+    document.querySelectorAll(".item-block").forEach((block) => {
+      const item = readItemBlock(block);
+      const itemSel = block.querySelector(".v-cat-item");
+      const sizeSel = block.querySelector(".v-cat-size");
+      if (itemSel) {
+        itemSel.innerHTML = getCatalogItemNameOptionsHtml(item.product);
+      }
+      if (sizeSel) {
+        sizeSel.innerHTML = getCatalogSizeOptionsHtml(item.product, "");
+      }
+    });
+  }
+
+  function onItemCatalogNameChange(id) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const itemSel = block.querySelector(".v-cat-item");
+    const sizeSel = block.querySelector(".v-cat-size");
+    const chosenProduct = itemSel ? itemSel.value : "";
+
+    if (sizeSel) {
+      sizeSel.innerHTML = getCatalogSizeOptionsHtml(chosenProduct, "");
+    }
+
+    if (chosenProduct) {
+      const prodInput = block.querySelector(".v-product");
+      if (prodInput) prodInput.value = chosenProduct;
+
+      // Auto-select the first available size/pack entry for this item so user immediately sees values and can change size in dropdown 2
+      const catalog = loadProductCatalog();
+      const firstMatch = catalog.find(c => c.product.toLowerCase() === chosenProduct.toLowerCase());
+      if (firstMatch && sizeSel) {
+        sizeSel.value = firstMatch.id;
+        applyCatalogEntryToBlock(id, firstMatch);
+        return;
+      }
+    }
+    updateItemPill(id);
+    renderAll();
+  }
+
+  function onItemCatalogSizeChange(id) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const sizeSel = block.querySelector(".v-cat-size");
+    const entryId = sizeSel ? sizeSel.value : "";
+    if (!entryId) return;
+
+    const catalog = loadProductCatalog();
+    const entry = catalog.find(c => c.id === entryId);
+    if (entry) {
+      applyCatalogEntryToBlock(id, entry);
+    }
+  }
+
+  function applyCatalogEntryToBlock(id, entry) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block || !entry) return;
+
+    const prodInput = block.querySelector(".v-product");
+    const pkgSelect = block.querySelector(".v-pkg");
+    const amtInput = block.querySelector(".v-amount");
+    const unitSelect = block.querySelector(".v-unit");
+    const priceInput = block.querySelector(".v-price");
+    const gs1Input = block.querySelector(".v-gs1");
+
+    if (prodInput) prodInput.value = entry.product;
+    if (pkgSelect && PACKAGING_OPTIONS.includes(entry.pkg)) pkgSelect.value = entry.pkg;
+    if (amtInput) amtInput.value = entry.amount;
+    if (unitSelect && UNIT_OPTIONS.includes(entry.unit)) unitSelect.value = entry.unit;
+    if (priceInput && entry.price) priceInput.value = entry.price;
+
+    const reg = loadGs1Registry();
+    const key = makeItemCatalogKey(entry.product, entry.pkg, entry.amount, entry.unit);
+    if (gs1Input) {
+      gs1Input.value = entry.gs1 || (key && reg[key]) || "";
+    }
+
+    updateItemPill(id);
+    renderAll();
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     applyCompanyFromHash();
     enforceCompanyLock();
@@ -1030,6 +1620,7 @@
       qty: 10
     });
 
+    renderCatalogList();
     renderAll();
   });
 
@@ -1037,6 +1628,25 @@
     applyCompanyFromHash();
     renderAll();
   });
+
+  function updateLockedCustomerBanner() {
+    const banner = document.getElementById("lockedCustomerBanner");
+    const nameEl = document.getElementById("lockedCustomerBannerName");
+    if (!banner || !nameEl) return;
+    const hash = window.location.hash || "";
+    const match = hash.match(/c=([^&]+)/);
+    if (match && match[1]) {
+      try {
+        const decoded = decodeURIComponent(match[1]).trim();
+        if (decoded) {
+          nameEl.textContent = decoded;
+          banner.classList.remove("hidden");
+          return;
+        }
+      } catch (e) {}
+    }
+    banner.classList.add("hidden");
+  }
 
   function applyCompanyFromHash() {
     const hash = window.location.hash || "";
@@ -1052,16 +1662,18 @@
           companyInput.value = lockedCompanyState;
           companyInput.readOnly = true;
           badge.textContent = "🔒 Locked: " + lockedCompanyState;
+          updateLockedCustomerBanner();
           return;
         }
       } catch (e) {
         console.error("Invalid company encoding in URL hash", e);
       }
     }
-    lockedCompanyState = "VIJALI (DULACHEM)";
+    lockedCompanyState = "DULACHEM";
     companyInput.value = lockedCompanyState;
     companyInput.readOnly = true;
     badge.textContent = "🔒 Licensed Brand";
+    updateLockedCustomerBanner();
   }
 
   function enforceCompanyLock() {
@@ -1180,7 +1792,7 @@
   function openWhatsAppShare() {
     const name = (document.getElementById("studioCompanyInput").value || "").trim();
     const url = name ? buildClientShareUrl(name) : window.location.href;
-    const msg = `Hello ${name || "Client"}, here is your VIJALI (DULACHEM) Smart Batch & GS1 Barcode Studio link:
+    const msg = `Hello ${name || "Client"}, here is your DULACHEM — Product Catalog & Barcode Sticker link:
 ${url}
 
 Support: ${OWNER_WHATSAPP_DISPLAY}`;
@@ -1197,22 +1809,171 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
       .replace(/>/g, "&gt;");
   }
 
+  const UNIT_OPTIONS = ["g", "kg", "ml", "L"];
+  const GS1_REGISTRY_KEY = "vijali_dulachem_item_gs1_registry_v1";
+
+  function loadGs1Registry() {
+    try {
+      const raw = localStorage.getItem(GS1_REGISTRY_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveGs1ToRegistry(key, gs1Value) {
+    if (!key) return;
+    try {
+      const reg = loadGs1Registry();
+      const cleaned = (gs1Value || "").trim();
+      if (cleaned) {
+        reg[key] = cleaned;
+      } else {
+        delete reg[key];
+      }
+      localStorage.setItem(GS1_REGISTRY_KEY, JSON.stringify(reg));
+    } catch (e) {
+      console.error("Failed to save GS1 registry", e);
+    }
+  }
+
+  function makeItemCatalogKey(product, pkg, amountVal, unit) {
+    const p = (product || "").trim().toUpperCase().replace(/\s+/g, "_");
+    const pk = (pkg || "Pouch").trim().toUpperCase();
+    const amt = String(amountVal || "").trim();
+    const u = (unit || "g").trim().toLowerCase();
+    if (!p) return "";
+    return `${p}__${pk}__${amt}${u}`;
+  }
+
+  function parseWeightAndUnit(rawWeight, defaultUnit = "g") {
+    const str = String(rawWeight || "").trim();
+    const match = str.match(/^([0-9]+(?:\.[0-9]+)?)\s*(kg|g|ml|l)$/i);
+    if (match) {
+      let u = match[2].toLowerCase();
+      if (u === "l") u = "L";
+      return { amount: match[1], unit: u };
+    }
+    const numMatch = str.match(/([0-9]+(?:\.[0-9]+)?)/);
+    return { amount: numMatch ? numMatch[1] : "100", unit: defaultUnit };
+  }
+
+  function formatWeightWithUnit(amount, unit) {
+    const a = String(amount || "").trim();
+    const u = String(unit || "g").trim();
+    if (!a) return "";
+    return `${a}${u}`;
+  }
+
+  function getSavedCatalogOptionsHtml(selectedKey = "") {
+    const reg = loadGs1Registry();
+    const keys = Object.keys(reg);
+    const opts = [`<option value="">— Select Saved Item (Auto GS1) —</option>`];
+    keys.forEach((k) => {
+      const displayLabel = k.replace(/__/g, " • ") + ` [GS1: ${reg[k]}]`;
+      opts.push(`<option value="${escapeAttr(k)}" ${k === selectedKey ? "selected" : ""}>${escapeAttr(displayLabel)}</option>`);
+    });
+    return opts.join("");
+  }
+
+  function refreshAllCatalogDropdowns() {
+    document.querySelectorAll(".item-block").forEach((block) => {
+      const sel = block.querySelector(".v-saved-lookup");
+      if (!sel) return;
+      const item = readItemBlock(block);
+      const currentKey = makeItemCatalogKey(item.product, item.pkg, item.amount, item.unit);
+      sel.innerHTML = getSavedCatalogOptionsHtml(currentKey);
+    });
+  }
+
+  function onSavedItemSelect(id) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const sel = block.querySelector(".v-saved-lookup");
+    const chosenKey = sel ? sel.value : "";
+    if (!chosenKey) return;
+
+    const reg = loadGs1Registry();
+    const parts = chosenKey.split("__");
+    const prodInput = block.querySelector(".v-product");
+    const pkgSelect = block.querySelector(".v-pkg");
+    const amtInput = block.querySelector(".v-amount");
+    const unitSelect = block.querySelector(".v-unit");
+    const gs1Input = block.querySelector(".v-gs1");
+
+    if (parts[0] && prodInput) prodInput.value = parts[0].replace(/_/g, " ");
+    if (parts[1] && pkgSelect && PACKAGING_OPTIONS.includes(parts[1].charAt(0).toUpperCase() + parts[1].slice(1).toLowerCase())) {
+      pkgSelect.value = parts[1].charAt(0).toUpperCase() + parts[1].slice(1).toLowerCase();
+    }
+    if (parts[2]) {
+      const parsed = parseWeightAndUnit(parts[2], "g");
+      if (amtInput) amtInput.value = parsed.amount;
+      if (unitSelect) unitSelect.value = parsed.unit;
+    }
+    if (gs1Input) {
+      gs1Input.value = reg[chosenKey] || "";
+    }
+    updateItemPill(id);
+    renderAll();
+  }
+
+  function onItemFieldsChanged(id, manualGs1Edit = false) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const prod = (block.querySelector(".v-product")?.value || "").trim();
+    const pkg = block.querySelector(".v-pkg")?.value || "Pouch";
+    const amt = (block.querySelector(".v-amount")?.value || "").trim();
+    const unit = block.querySelector(".v-unit")?.value || "g";
+    const gs1Input = block.querySelector(".v-gs1");
+    const key = makeItemCatalogKey(prod, pkg, amt, unit);
+    const reg = loadGs1Registry();
+
+    if (manualGs1Edit) {
+      if (key && gs1Input) {
+        saveGs1ToRegistry(key, gs1Input.value);
+        refreshAllCatalogDropdowns();
+      }
+    } else {
+      // Auto-fill saved GS1 if this item/packaging/size already has one saved
+      if (key && reg[key] && gs1Input && !gs1Input.dataset.userCleared) {
+        gs1Input.value = reg[key];
+      }
+    }
+
+    updateItemPill(id);
+    renderAll();
+  }
+
   function addProductSet(opts = {}) {
     variantIdCounter += 1;
     const id = variantIdCounter;
     const today = getTodayISO();
     const product = opts.product !== undefined ? opts.product : "PRODUCT";
     const pkg = PACKAGING_OPTIONS.includes(opts.pkg) ? opts.pkg : "Pouch";
-    const weight = opts.weight !== undefined ? opts.weight : "100g";
+
+    let amount = opts.amount !== undefined ? String(opts.amount) : "";
+    let unit = opts.unit && UNIT_OPTIONS.includes(opts.unit) ? opts.unit : "";
+    if (!amount || !unit) {
+      const parsed = parseWeightAndUnit(opts.weight || "100g", unit || "g");
+      if (!amount) amount = parsed.amount;
+      if (!unit) unit = parsed.unit;
+    }
+
     const price = opts.price !== undefined ? opts.price : "Rs. 350";
     const mfg = opts.mfg !== undefined ? opts.mfg : today;
     const exp = opts.exp !== undefined ? opts.exp : addMonthsToISO(mfg, 6);
     const batch = opts.batch !== undefined ? opts.batch : `B${String(id).padStart(2, "0")}`;
-    const gs1 = opts.gs1 !== undefined ? opts.gs1 : "";
+    const reg = loadGs1Registry();
+    const catalogKey = makeItemCatalogKey(product, pkg, amount, unit);
+    const gs1 = opts.gs1 !== undefined && opts.gs1 !== "" ? opts.gs1 : (catalogKey && reg[catalogKey] ? reg[catalogKey] : "");
     const qty = opts.qty !== undefined ? opts.qty : 12;
 
     const optionsHtml = PACKAGING_OPTIONS.map(opt =>
       `<option value="${opt}" ${opt === pkg ? "selected" : ""}>${opt}</option>`
+    ).join("");
+
+    const unitOptionsHtml = UNIT_OPTIONS.map(u =>
+      `<option value="${u}" ${u === unit ? "selected" : ""}>${u}</option>`
     ).join("");
 
     const container = document.getElementById("variantsContainer");
@@ -1222,8 +1983,14 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
 
     block.innerHTML = `
       <div class="item-block-header">
-        <span class="item-title-pill" id="item-pill-${id}">Item #${id} • ${escapeAttr(product || "Unnamed")} (${escapeAttr(pkg)})</span>
+        <span class="item-title-pill" id="item-pill-${id}">Item #${id} • ${escapeAttr(product || "Unnamed")} (${escapeAttr(pkg)} • ${escapeAttr(formatWeightWithUnit(amount, unit))})</span>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <select class="v-cat-item" style="width:auto; min-width:165px; padding:5px 8px; font-size:0.76rem;" onchange="onItemCatalogNameChange(${id})" title="Select item from Product Catalog">
+            ${getCatalogItemNameOptionsHtml(product)}
+          </select>
+          <select class="v-cat-size" style="width:auto; min-width:170px; padding:5px 8px; font-size:0.76rem;" onchange="onItemCatalogSizeChange(${id})" title="Select size / packaging for this item">
+            ${getCatalogSizeOptionsHtml(product, "")}
+          </select>
           <button type="button" class="btn-mini" onclick="setItemExpiryMonths(${id}, 6)" title="Set EXP +6 Months from MFG">+6M EXP</button>
           <button type="button" class="btn-mini" onclick="setItemExpiryMonths(${id}, 12)" title="Set EXP +12 Months from MFG">+12M EXP</button>
           <button type="button" class="btn-mini" onclick="duplicateProductSet(${id})" title="Duplicate this item row">Duplicate</button>
@@ -1233,20 +2000,25 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
 
       <div class="item-grid-row1">
         <div class="field">
-          <label>Product Name <span class="req-star">*</span></label>
-          <input type="text" class="v-product" value="${escapeAttr(product)}" placeholder="e.g., KARAVILA / MANGO" oninput="updateItemPill(${id}); renderAll();" />
+          <label>1. Item Name <span class="req-star">*</span></label>
+          <input type="text" class="v-product" value="${escapeAttr(product)}" placeholder="Type item name (e.g., KARAVILA)" oninput="onItemFieldsChanged(${id}, false);" />
         </div>
 
         <div class="field">
-          <label>Packaging Type <span class="req-star">*</span></label>
-          <select class="v-pkg" onchange="updateItemPill(${id}); renderAll();">
+          <label>2. Packaging Type <span class="req-star">*</span></label>
+          <select class="v-pkg" onchange="onItemFieldsChanged(${id}, false);">
             ${optionsHtml}
           </select>
         </div>
 
         <div class="field">
-          <label>Weight / Volume</label>
-          <input type="text" class="v-weight" value="${escapeAttr(weight)}" placeholder="e.g., 100g / 250ml" oninput="renderAll();" />
+          <label>3. Amount / Qty & Unit</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" class="v-amount" value="${escapeAttr(amount)}" placeholder="e.g., 100 / 250 / 1" oninput="onItemFieldsChanged(${id}, false);" style="flex:1.2;" />
+            <select class="v-unit" onchange="onItemFieldsChanged(${id}, false);" style="flex:0.8; min-width:66px; padding:10px 6px;">
+              ${unitOptionsHtml}
+            </select>
+          </div>
         </div>
 
         <div class="field">
@@ -1277,8 +2049,8 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
         </div>
 
         <div class="field">
-          <label>Item GS1 Override <span class="opt-tag">(Optional)</span></label>
-          <input type="text" class="v-gs1" value="${escapeAttr(gs1)}" placeholder="Uses Common GS1 if blank" oninput="renderAll();" />
+          <label>4. GS1 Number <span class="opt-tag">(Auto if blank • Saved per item)</span></label>
+          <input type="text" class="v-gs1" value="${escapeAttr(gs1)}" placeholder="Auto-generated if blank; saved once entered" oninput="onItemFieldsChanged(${id}, true);" />
         </div>
       </div>
     `;
@@ -1293,10 +2065,15 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
   }
 
   function readItemBlock(block) {
+    const amount = (block.querySelector(".v-amount")?.value || "").trim();
+    const unit = block.querySelector(".v-unit")?.value || "g";
+    const weight = formatWeightWithUnit(amount, unit);
     return {
       product: (block.querySelector(".v-product")?.value || "").trim(),
       pkg: block.querySelector(".v-pkg")?.value || "Pouch",
-      weight: (block.querySelector(".v-weight")?.value || "").trim(),
+      amount,
+      unit,
+      weight,
       price: (block.querySelector(".v-price")?.value || "").trim(),
       qty: Math.max(1, parseInt(block.querySelector(".v-qty")?.value || "1", 10) || 1),
       mfg: block.querySelector(".v-mfg")?.value || "",
@@ -1349,9 +2126,10 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
     const block = document.getElementById(`item-block-${id}`);
     const pill = document.getElementById(`item-pill-${id}`);
     if (!block || !pill) return;
-    const prod = (block.querySelector(".v-product").value || "").trim() || "Unnamed";
-    const pkg = block.querySelector(".v-pkg").value || "Pouch";
-    pill.textContent = `Item #${id} • ${prod} (${pkg})`;
+    const item = readItemBlock(block);
+    const prod = item.product || "Unnamed";
+    const details = [item.pkg, item.weight].filter(Boolean).join(" • ");
+    pill.textContent = `Item #${id} • ${prod}${details ? ` (${details})` : ""}`;
   }
 
   function removeProductSet(id) {
@@ -1473,6 +2251,59 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
     return null;
   }
 
+  function flattenGuardBarBottoms(canvas) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    if (!w || !h) return;
+    const img = ctx.getImageData(0, 0, w, h);
+    const data = img.data;
+
+    // Find top and bottom of dark pixels across columns
+    const colBottoms = new Array(w).fill(-1);
+    let minTop = h;
+    for (let x = 0; x < w; x++) {
+      for (let y = 0; y < h; y++) {
+        const idx = (y * w + x) * 4;
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+        if (r < 90 && g < 90 && b < 90) {
+          if (y < minTop) minTop = y;
+          colBottoms[x] = y;
+        }
+      }
+    }
+    if (minTop >= h) return;
+
+    // Most frequent bottom Y represents standard bars; guard bars extend lower
+    const freq = new Map();
+    colBottoms.forEach((b) => {
+      if (b >= 0) freq.set(b, (freq.get(b) || 0) + 1);
+    });
+    let standardBottom = -1;
+    let maxCount = 0;
+    freq.forEach((cnt, b) => {
+      if (cnt > maxCount) {
+        maxCount = cnt;
+        standardBottom = b;
+      }
+    });
+    if (standardBottom < 0) return;
+
+    // Clear any bar extension below standardBottom so all bars end evenly
+    for (let x = 0; x < w; x++) {
+      if (colBottoms[x] > standardBottom) {
+        for (let y = standardBottom + 1; y <= colBottoms[x]; y++) {
+          const idx = (y * w + x) * 4;
+          data[idx] = 255;
+          data[idx + 1] = 255;
+          data[idx + 2] = 255;
+          data[idx + 3] = 255;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
   function getBarcodeDataUrl(payload, format) {
     const cacheKey = `${format}::${payload}`;
     if (barcodeImageCache[cacheKey]) {
@@ -1489,6 +2320,7 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
         background: "#ffffff",
         lineColor: "#000000"
       });
+      flattenGuardBarBottoms(canvas);
       const url = canvas.toDataURL("image/png");
       barcodeImageCache[cacheKey] = url;
       return url;
@@ -1502,6 +2334,7 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
         background: "#ffffff",
         lineColor: "#000000"
       });
+      flattenGuardBarBottoms(canvas);
       const url = canvas.toDataURL("image/png");
       barcodeImageCache[cacheKey] = url;
       return url;
@@ -1524,9 +2357,13 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
     let currentPage = [];
     let serialCounter = 0;
 
+    const gs1Registry = loadGs1Registry();
+
     blocks.forEach((block) => {
       const item = readItemBlock(block);
-      const effectiveGs1Raw = item.gs1 || commonGs1;
+      const catalogKey = makeItemCatalogKey(item.product, item.pkg, item.amount, item.unit);
+      const savedGs1ForItem = catalogKey ? (gs1Registry[catalogKey] || "") : "";
+      const effectiveGs1Raw = item.gs1 || savedGs1ForItem || commonGs1;
       const validEan13 = normalizeEan13(effectiveGs1Raw);
 
       if (pageBreakPerSet && currentPage.length > 0) {
@@ -1573,12 +2410,14 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
         if (item.batch) metaParts.push(`B:${item.batch}`);
         if (item.mfg) metaParts.push(`MFG:${item.mfg}`);
         if (item.exp) metaParts.push(`EXP:${item.exp}`);
-        if (origin) metaParts.push(origin);
         const metaLine = metaParts.join(" | ");
 
-        const humanParts = [barcodeValue];
-        if (serialStr && validEan13) humanParts.push(`SN:${serialStr}`);
-        const humanText = humanParts.join(" ");
+        const belowParts = [];
+        if (origin) belowParts.push(origin);
+        const activeGs1Display = validEan13 || effectiveGs1Raw || barcodeValue;
+        if (activeGs1Display) belowParts.push(`GS1:${activeGs1Display}`);
+        if (serialStr && validEan13) belowParts.push(`SN:${serialStr}`);
+        const humanText = belowParts.join("  |  ");
 
         currentPage.push({
           company,
@@ -1677,12 +2516,12 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
       doc.setLineWidth(0.2);
 
       for (let r = 0; r <= ROWS; r++) {
-        const y = MARGIN_MM + r * STICKER_H_MM;
-        doc.line(MARGIN_MM, y, A4_WIDTH_MM - MARGIN_MM, y);
+        const y = MARGIN_Y_MM + r * STICKER_H_MM;
+        doc.line(MARGIN_X_MM, y, A4_WIDTH_MM - MARGIN_X_MM, y);
       }
       for (let c = 0; c <= COLS; c++) {
-        const x = MARGIN_MM + c * STICKER_W_MM;
-        doc.line(x, MARGIN_MM, x, A4_HEIGHT_MM - MARGIN_MM);
+        const x = MARGIN_X_MM + c * STICKER_W_MM;
+        doc.line(x, MARGIN_Y_MM, x, A4_HEIGHT_MM - MARGIN_Y_MM);
       }
 
       doc.setLineDashPattern([], 0);
@@ -1690,40 +2529,157 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
       stickers.forEach((st, idx) => {
         const col = idx % COLS;
         const row = Math.floor(idx / COLS);
-        const x0 = MARGIN_MM + col * STICKER_W_MM;
-        const y0 = MARGIN_MM + row * STICKER_H_MM;
+        const x0 = MARGIN_X_MM + col * STICKER_W_MM;
+        const y0 = MARGIN_Y_MM + row * STICKER_H_MM;
         const cx = x0 + STICKER_W_MM / 2;
 
         doc.setTextColor(0, 0, 0);
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(7.2);
-        doc.text(st.company.slice(0, 34), cx, y0 + 5.2, { align: "center" });
+        doc.setFontSize(6.2);
+        doc.text(st.company.slice(0, 34), cx, y0 + 2.8, { align: "center" });
 
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(6.6);
-        doc.text(st.productLine.slice(0, 40), cx, y0 + 9.4, { align: "center" });
+        doc.setFontSize(5.6);
+        doc.text(st.productLine.slice(0, 38), cx, y0 + 5.4, { align: "center" });
 
         if (st.metaLine) {
           doc.setFont("helvetica", "normal");
-          doc.setFontSize(5.4);
-          doc.text(st.metaLine.slice(0, 56), cx, y0 + 13.0, { align: "center" });
+          doc.setFontSize(4.7);
+          doc.text(st.metaLine.slice(0, 58), cx, y0 + 7.8, { align: "center" });
         }
 
-        const barW = STICKER_W_MM - 10;
-        const barH = 11.5;
-        const barX = x0 + 5;
-        const barY = y0 + 14.4;
+        const barW = STICKER_W_MM - 6;
+        const barH = 11.6;
+        const barX = x0 + 3;
+        const barY = y0 + 8.3;
         doc.addImage(st.barcodeDataUrl, "PNG", barX, barY, barW, barH);
 
         doc.setFont("courier", "bold");
-        doc.setFontSize(5.6);
-        doc.text(st.humanText.slice(0, 44), cx, y0 + STICKER_H_MM - 2.6, { align: "center" });
+        doc.setFontSize(4.8);
+        doc.text(st.humanText.slice(0, 52), cx, barY + barH + 1.2, { align: "center" });
       });
     });
 
     const safeCompany = lockedCompanyState.replace(/[^a-zA-Z0-9_-]+/g, "_");
-    doc.save(`${safeCompany}_A4_Stickers_24perSheet.pdf`);
+    doc.save(`${safeCompany}_A4_Stickers_30perSheet.pdf`);
   }
+
+  function downloadCatalogSupermarketPDF() {
+    const catalog = loadProductCatalog();
+    if (!catalog || !catalog.length) {
+      alert("Product Catalog is empty. Please add at least one item first.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4"
+    });
+
+    const company = lockedCompanyState || "DULACHEM";
+    const origin = (document.getElementById("commonOrigin")?.value || "SL (479)").trim();
+    const pageW = 210;
+    const marginX = 12;
+    const usableW = pageW - marginX * 2;
+
+    const drawSheetHeader = (pageNum, totalPages) => {
+      doc.setFillColor(7, 17, 32);
+      doc.rect(0, 0, pageW, 24, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text(`${company} — PRODUCT & PRICE SHEET FOR SYSTEM ENTRY`, marginX, 11);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text(`Origin: ${origin}  |  Generated: ${getTodayISO()}  |  Page ${pageNum} of ${totalPages}`, marginX, 18.5);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text("Supermarket / Partner Copy: Item Name, Packaging, Size/Weight, Price & Item/GS1 Code reference.", marginX, 30);
+
+      // Table header
+      const headers = [
+        { label: "#", x: marginX, w: 9 },
+        { label: "Item / Product", x: marginX + 9, w: 54 },
+        { label: "Packaging", x: marginX + 63, w: 24 },
+        { label: "Size / Unit", x: marginX + 87, w: 23 },
+        { label: "Price", x: marginX + 110, w: 26 },
+        { label: "Item Code / GS1", x: marginX + 136, w: usableW - 124 }
+      ];
+
+      doc.setFillColor(241, 245, 249);
+      doc.rect(marginX, 34, usableW, 8, "F");
+      doc.setDrawColor(148, 163, 184);
+      doc.setLineWidth(0.25);
+      doc.rect(marginX, 34, usableW, 8, "S");
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.setTextColor(15, 23, 42);
+      headers.forEach(h => {
+        doc.text(h.label, h.x + 2, 39.2);
+      });
+      return { y: 42, headers };
+    };
+
+    const rowH = 8.5;
+    const maxY = 278;
+    const rowsPerPage = Math.max(1, Math.floor((maxY - 42) / rowH));
+    const totalPages = Math.max(1, Math.ceil(catalog.length / rowsPerPage));
+
+    catalog.forEach((item, idx) => {
+      const pageIdx = Math.floor(idx / rowsPerPage);
+      const posInPage = idx % rowsPerPage;
+
+      if (posInPage === 0) {
+        if (pageIdx > 0) doc.addPage("a4", "portrait");
+        drawSheetHeader(pageIdx + 1, totalPages);
+      }
+
+      const yTop = 42 + posInPage * rowH;
+      const headers = [
+        { x: marginX, w: 9 },
+        { x: marginX + 9, w: 54 },
+        { x: marginX + 63, w: 24 },
+        { x: marginX + 87, w: 23 },
+        { x: marginX + 110, w: 26 },
+        { x: marginX + 136, w: usableW - 124 }
+      ];
+
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.2);
+      doc.rect(marginX, yTop, usableW, rowH, "S");
+
+      const sizeText = formatWeightWithUnit(item.amount, item.unit);
+      const vals = [
+        String(idx + 1),
+        String(item.product || ""),
+        String(item.pkg || ""),
+        String(sizeText || ""),
+        String(item.price || "-"),
+        String(item.gs1 || "-")
+      ];
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(15, 23, 42);
+
+      headers.forEach((h, cIdx) => {
+        if (cIdx > 0) {
+          doc.line(h.x, yTop, h.x, yTop + rowH);
+        }
+        const txt = vals[cIdx].slice(0, cIdx === 5 ? 28 : cIdx === 1 ? 28 : 16);
+        doc.text(txt, h.x + 2, yTop + 5.4);
+      });
+    });
+
+    const safeCompany = company.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    doc.save(`${safeCompany}_Product_Price_Sheet.pdf`);
+  }
+
 </script>
 </body>
 </html>
