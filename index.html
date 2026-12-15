@@ -845,6 +845,36 @@
           <span class="slider"></span>
         </label>
       </div>
+
+      <div class="toggle-row">
+        <div>
+          <div style="font-weight:700; font-size:0.86rem;">Auto-generate unique Serial Number per sticker</div>
+          <div style="font-size:0.75rem; color:var(--text-secondary);">When ON, each sticker gets an automatic sequential serial (e.g., S001, S002...) inside its barcode and label</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoSerialToggle" onchange="onAutoSerialToggle()" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="serialSettingsBox" class="form-grid hidden" style="margin-top:12px; padding:12px; background:var(--bg-subtle); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <div class="field">
+          <label for="serialPrefix">Serial Prefix <span class="opt-tag">(Optional)</span></label>
+          <input type="text" id="serialPrefix" value="S" placeholder="e.g., S or SN" oninput="renderAll()" />
+        </div>
+        <div class="field">
+          <label for="serialStart">Start From Number <span class="opt-tag">(Auto-increments 1, 2, 3...)</span></label>
+          <input type="number" id="serialStart" value="1" min="0" max="999999" oninput="renderAll()" />
+        </div>
+        <div class="field">
+          <label for="serialDigits">Zero Padding Digits</label>
+          <select id="serialDigits" onchange="renderAll()">
+            <option value="2">2 digits (01, 02...)</option>
+            <option value="3" selected>3 digits (001, 002...)</option>
+            <option value="4">4 digits (0001, 0002...)</option>
+          </select>
+        </div>
+      </div>
     </div>
 
     <!-- SUMMARY & EXPORT -->
@@ -996,6 +1026,24 @@
       setExpiryPlusMonths(6);
     }
     renderAll();
+  }
+
+  function onAutoSerialToggle() {
+    const enabled = document.getElementById("autoSerialToggle").checked;
+    const box = document.getElementById("serialSettingsBox");
+    if (enabled) {
+      box.classList.remove("hidden");
+    } else {
+      box.classList.add("hidden");
+    }
+    renderAll();
+  }
+
+  function formatSerial(num, prefix, digits) {
+    const cleanPrefix = sanitizeCode128(prefix || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    const padLen = Math.max(1, parseInt(digits, 10) || 3);
+    const numStr = String(Math.max(0, parseInt(num, 10) || 0)).padStart(padLen, "0");
+    return `${cleanPrefix}${numStr}`;
   }
 
   function clearField(id) {
@@ -1226,14 +1274,14 @@ ${finalUrl}
   }
 
   // Clean, scanner-friendly barcode payload without cutting off batch or expiry
-  function buildBarcodeSpec(company, material, pkgType, weight, dateStr, expStr, batch, gs1Code) {
+  function buildBarcodeSpec(company, material, pkgType, weight, dateStr, expStr, batch, gs1Code, serialStr = "") {
     const cleanGs1 = (gs1Code || "").replace(/\s+/g, "");
     const ean13 = normalizeEan13(cleanGs1);
     const batchCode = sanitizeCode128(batch).toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 10) || "B01";
     const expCode = (expStr || "").replace(/-/g, "").slice(0, 8);
     const dateCode = (dateStr || "").replace(/-/g, "").slice(0, 8) || "20261215";
 
-    if (ean13 && !expCode && batchCode === "B01") {
+    if (ean13 && !expCode && batchCode === "B01" && !serialStr) {
       return { format: "EAN13", value: ean13 };
     }
 
@@ -1247,7 +1295,7 @@ ${finalUrl}
           return [compShort, matShort, `${pkgShort}${wtShort}`].filter(Boolean).join("-");
         })();
 
-    const tail = [dateCode, expCode ? `E${expCode}` : "", batchCode].filter(Boolean).join("-");
+    const tail = [dateCode, expCode ? `E${expCode}` : "", batchCode, serialStr || ""].filter(Boolean).join("-");
     return {
       format: "CODE128",
       value: `${basePrefix}-${tail}`
@@ -1317,6 +1365,11 @@ ${finalUrl}
     const globalPrice = document.getElementById("retailPrice").value.trim() || "";
     const pageBreakPerRow = document.getElementById("pageBreakToggle").checked;
 
+    const autoSerialOn = document.getElementById("autoSerialToggle").checked;
+    const serialPrefix = document.getElementById("serialPrefix").value;
+    const serialDigits = document.getElementById("serialDigits").value;
+    let nextSerialNum = Math.max(0, parseInt(document.getElementById("serialStart").value, 10) || 1);
+
     const rows = Array.from(document.querySelectorAll(".variant-row"));
     const pages = [];
     let currentPage = [];
@@ -1337,17 +1390,34 @@ ${finalUrl}
         currentPage = [];
       }
 
-      const spec = buildBarcodeSpec(company, material, pkg, weight, dateStr, expStr, batch, gs1Code);
-      activeFormat = spec.format;
-      const barcodeImg = getBarcodeDataURL(spec);
       const pkgShortLabel = pkg ? pkg.split(" ")[0] : "";
       const priceLabel = rowExtra || globalPrice;
+
+      // Static barcode when autoSerial is OFF
+      const staticSpec = !autoSerialOn
+        ? buildBarcodeSpec(company, material, pkg, weight, dateStr, expStr, batch, gs1Code, "")
+        : null;
+      const staticBarcodeImg = staticSpec ? getBarcodeDataURL(staticSpec) : "";
+      if (staticSpec) activeFormat = staticSpec.format;
 
       for (let i = 0; i < qty; i++) {
         if (currentPage.length === STICKERS_PER_PAGE) {
           pages.push(currentPage);
           currentPage = [];
         }
+
+        let serialLabel = "";
+        let spec = staticSpec;
+        let barcodeImg = staticBarcodeImg;
+
+        if (autoSerialOn) {
+          serialLabel = formatSerial(nextSerialNum, serialPrefix, serialDigits);
+          nextSerialNum++;
+          spec = buildBarcodeSpec(company, material, pkg, weight, dateStr, expStr, batch, gs1Code, serialLabel);
+          activeFormat = spec.format;
+          barcodeImg = getBarcodeDataURL(spec);
+        }
+
         currentPage.push({
           company,
           material,
@@ -1356,6 +1426,7 @@ ${finalUrl}
           dateStr,
           expStr,
           batch,
+          serialLabel,
           originCountry,
           priceLabel,
           codeValue: spec.value,
@@ -1411,7 +1482,8 @@ ${finalUrl}
           const line3Parts = [
             st.dateStr ? `MFG:${st.dateStr}` : "",
             st.expStr ? `EXP:${st.expStr}` : "",
-            st.batch ? `B:${st.batch}` : ""
+            st.batch ? `B:${st.batch}` : "",
+            st.serialLabel ? `SN:${st.serialLabel}` : ""
           ].filter(Boolean);
 
           cell.innerHTML = `
@@ -1501,7 +1573,8 @@ ${finalUrl}
             const line3 = [
               st.dateStr ? `MFG:${st.dateStr}` : "",
               st.expStr ? `EXP:${st.expStr}` : "",
-              st.batch ? `B:${st.batch}` : ""
+              st.batch ? `B:${st.batch}` : "",
+              st.serialLabel ? `SN:${st.serialLabel}` : ""
             ].filter(Boolean).join(" ");
             drawFittedCenteredText(doc, line3, centerX, y + 9.5, textMaxW, "helvetica", "normal", 5.6);
 
