@@ -1,34 +1,41 @@
 
-
-index
-
-Export
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VIJALI (DULACHEM) — Batch Barcode Sticker A4 PDF Generator</title>
-  <!-- JsBarcode for crisp Code 128 linear barcodes -->
+  <title>VIJALI (DULACHEM) — Complete Batch & GS1 Barcode Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-  <!-- jsPDF for exact 210mm x 297mm A4 PDF generation directly on phone/desktop -->
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #0284c7;
+      --bg-page: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --brand-navy: #0b192c;
+      --brand-emerald: #064e3b;
+      --brand-teal: #0d9488;
+      --brand-teal-soft: #ecfdf5;
+      --brand-gold: #b45309;
+      --brand-gold-bg: #fffbeb;
+      --brand-gold-border: #f59e0b;
+      --accent-blue: #0284c7;
       --whatsapp: #16a34a;
-      --whatsapp-dark: #15803d;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
       --danger: #dc2626;
-      --radius: 14px;
+      --danger-bg: #fef2f2;
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(11, 25, 44, 0.22);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -38,21 +45,23 @@ Export
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 40px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 52px;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      background: linear-gradient(125deg, #071120 0%, #0b2538 55%, #064e3b 100%);
       color: #fff;
-      padding: 16px 20px;
+      padding: 16px 22px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 20px rgba(7, 17, 32, 0.24);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,125 +70,195 @@ Export
 
     .brand-title {
       display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-      font-weight: 800;
-    }
-
-    .brand-title span {
-      font-size: 0.75rem;
-      opacity: 0.88;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-top: 1px;
     }
 
     .btn-ghost {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .btn-ghost:hover {
-      background: rgba(255,255,255,0.24);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .container {
-      max-width: 960px;
-      margin: 18px auto;
-      padding: 0 14px;
+      max-width: 980px;
+      margin: 22px auto;
+      padding: 0 16px;
     }
 
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .card h2 {
-      margin: 0 0 12px;
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.05rem;
-      color: var(--primary-dark);
+      font-weight: 800;
+      color: var(--brand-navy);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: -6px 0 16px;
+    }
+
     .badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand-teal-soft);
+      color: var(--brand-emerald);
+      border: 1px solid #a7f3d0;
+      font-size: 0.71rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
     }
 
     .badge-locked {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
+      background: var(--brand-gold-bg);
+      color: var(--brand-gold);
+      border: 1px solid #fde68a;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-secondary);
+    }
+
+    .req-star {
+      color: #e11d48;
+      font-weight: 800;
+    }
+
+    .opt-tag {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.72rem;
     }
 
     input, select {
       width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.98rem;
-      color: var(--text);
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
       background: #fff;
-      transition: border-color 0.15s;
+      transition: all 0.18s ease;
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3.5px rgba(13, 148, 136, 0.15);
     }
 
     input[readonly].locked-company {
-      background: #f8fafc;
-      border-color: #94a3b8;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid var(--brand-gold-border);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      color: #0f172a;
+      color: #78350f;
       cursor: not-allowed;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
+      user-select: none;
     }
 
     .input-with-clear {
@@ -189,45 +268,15 @@ Export
     }
 
     .input-with-clear input {
-      padding-right: 40px;
-    }
-
-    .pass-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pass-group input {
-      flex: 1;
-      letter-spacing: 0.3px;
-    }
-
-    .eye-toggle-btn {
-      background: #e2e8f0;
-      border: 1.5px solid #cbd5e1;
-      color: #0f172a;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .eye-toggle-btn:hover {
-      background: #cbd5e1;
+      padding-right: 38px;
     }
 
     .clear-btn {
       position: absolute;
-      right: 8px;
-      background: #e2e8f0;
-      border: none;
-      color: #334155;
+      right: 9px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
       width: 24px;
       height: 24px;
       border-radius: 50%;
@@ -240,85 +289,101 @@ Export
     }
 
     .clear-btn:hover {
-      background: #cbd5e1;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .pass-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pass-group input {
+      flex: 1;
+    }
+
+    .eye-toggle-btn {
+      background: #f1f5f9;
+      border: 1.5px solid var(--border-mid);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 1.1rem;
+      cursor: pointer;
     }
 
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.08s, background 0.15s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0f766e 0%, #064e3b 100%);
       color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
     }
 
     .btn-accent {
-      background: var(--accent);
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: #fff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      padding: 13px 20px;
+      font-size: 0.95rem;
     }
 
     .btn-whatsapp {
-      background: var(--whatsapp);
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
       color: #fff;
       width: 100%;
-      font-size: 1rem;
+      font-size: 0.98rem;
       padding: 14px;
-    }
-
-    .btn-whatsapp:hover {
-      background: var(--whatsapp-dark);
     }
 
     .btn-outline {
       background: #fff;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--primary);
+      color: var(--brand-emerald);
+      border: 1.5px solid #0d9488;
     }
 
     .btn-danger-sm {
-      background: #fee2e2;
+      background: var(--danger-bg);
       color: var(--danger);
       border: 1px solid #fecaca;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Package / Weight Rows */
     .variant-row {
       display: grid;
-      grid-template-columns: 1.2fr 1.1fr 0.9fr auto;
-      gap: 8px;
+      grid-template-columns: 1.35fr 0.95fr 0.9fr 0.95fr 0.75fr auto;
+      gap: 9px;
       align-items: end;
-      background: #f8fafc;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-subtle);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
       margin-bottom: 10px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 780px) {
       .variant-row {
         grid-template-columns: 1fr 1fr;
+      }
+      .variant-row .row-item-full {
+        grid-column: span 2;
       }
       .variant-row .row-remove-wrap {
         grid-column: span 2;
@@ -330,56 +395,62 @@ Export
     .quick-presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
     }
 
     .chip {
-      background: #e2e8f0;
-      color: #1e293b;
-      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
+      padding: 6px 12px;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .chip:hover {
-      background: #cbd5e1;
+      background: #e2e8f0;
+      color: #0f172a;
     }
 
-    /* Link Studio Box */
     .generated-link-box {
-      margin-top: 16px;
-      padding: 14px;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-      border-radius: 12px;
+      margin-top: 18px;
+      padding: 16px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #7dd3fc;
+      border-radius: var(--radius-md);
       display: none;
     }
 
     .generated-link-box a {
       display: block;
       word-break: break-all;
-      color: #1d4ed8;
+      color: #0369a1;
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #bae6fd;
       text-decoration: underline;
-      margin: 8px 0 12px;
+      margin: 8px 0 14px;
     }
 
-    /* Switch toggle */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-      margin-top: 10px;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-top: 12px;
     }
 
     .switch {
@@ -418,50 +489,75 @@ Export
     }
 
     input:checked + .slider {
-      background-color: var(--primary);
+      background-color: var(--brand-teal);
     }
 
     input:checked + .slider:before {
       transform: translateX(22px);
     }
 
-    /* Summary Bar */
     .summary-strip {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: #0f172a;
+      gap: 14px;
+      background: linear-gradient(125deg, #071120 0%, #0f2942 100%);
       color: #fff;
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-lg);
     }
 
-    .summary-stats {
-      font-size: 0.9rem;
+    .summary-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
     }
 
-    .summary-stats strong {
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .metric-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
       color: #5eead4;
-      font-size: 1.05rem;
     }
 
-    /* A4 Sheet Visual Preview */
+    .metric-value.neutral {
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
     .preview-wrapper {
       overflow-x: auto;
-      padding: 8px 0;
+      padding: 12px;
+      background: #e2e8f0;
+      border-radius: var(--radius-md);
+      border: inset 1px solid #cbd5e1;
     }
 
     .a4-preview-page {
       width: 100%;
-      max-width: 720px;
-      margin: 0 auto 20px;
+      max-width: 740px;
+      margin: 0 auto 22px;
       background: #fff;
       border: 1px solid #94a3b8;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      padding: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      padding: 16px;
       aspect-ratio: 210 / 297;
       display: flex;
       flex-direction: column;
@@ -471,8 +567,12 @@ Export
       text-align: center;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
+      color: #334155;
+      background: rgba(255,255,255,0.9);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin: 0 auto 8px;
     }
 
     .sticker-grid-preview {
@@ -487,7 +587,7 @@ Export
     .sticker-cell {
       border-right: 1px dashed #64748b;
       border-bottom: 1px dashed #64748b;
-      padding: 3px 4px;
+      padding: 2px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -502,11 +602,11 @@ Export
     }
 
     .st-company {
-      font-size: clamp(7px, 1.35vw, 10px);
+      font-size: clamp(6.2px, 1.15vw, 9px);
       font-weight: 800;
       text-transform: uppercase;
       color: #000;
-      line-height: 1.1;
+      line-height: 1.08;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -514,10 +614,10 @@ Export
     }
 
     .st-meta {
-      font-size: clamp(6px, 1.1vw, 8.5px);
+      font-size: clamp(5.2px, 0.92vw, 7.2px);
       font-weight: 600;
       color: #1e293b;
-      line-height: 1.15;
+      line-height: 1.12;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -525,17 +625,18 @@ Export
     }
 
     .st-barcode-img {
-      width: 88%;
-      max-height: 52%;
+      width: 94%;
+      max-height: 44%;
       object-fit: contain;
       margin: 1px 0;
     }
 
     .st-human {
-      font-size: clamp(5.5px, 1vw, 7.5px);
-      font-family: monospace;
+      font-size: clamp(4.8px, 0.85vw, 6.4px);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
       color: #000;
-      line-height: 1;
+      line-height: 1.05;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -556,8 +657,8 @@ Export
     .footer-note {
       text-align: center;
       font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 24px;
+      color: var(--text-muted);
+      margin-top: 28px;
     }
   </style>
 </head>
@@ -565,75 +666,74 @@ Export
 
 <header>
   <div class="brand-title">
-    <h1>VIJALI (DULACHEM)</h1>
-    <span>Batch Barcode Sticker A4 PDF Generator</span>
+    <div class="brand-emblem">V</div>
+    <div class="brand-text">
+      <h1>VIJALI (DULACHEM) <span class="brand-pill">COMPLETE STUDIO</span></h1>
+      <span>Scannable Batch & GS1 Barcode A4 PDF Generator</span>
+    </div>
   </div>
-  <div class="header-actions">
-    <button id="headerModeBtn" class="btn-ghost" onclick="toggleAdminModal()">Admin Login</button>
-  </div>
+  <button id="headerModeBtn" class="btn-ghost" onclick="toggleAdminModal()">Admin Login</button>
 </header>
 
 <div class="container">
 
-  <!-- =========================================================
-       VIEW 1: ADMIN LOGIN CARD (CLEAN — NO CREDENTIALS SHOWN)
-       ========================================================= -->
+  <!-- ADMIN LOGIN -->
   <div id="adminLoginView" class="card hidden">
-    <h2>🔐 Admin Login <span class="badge">Owner Only</span></h2>
+    <div class="card-header">
+      <h2>🔐 Admin Access <span class="badge">Owner Only</span></h2>
+    </div>
     <div class="form-grid">
       <div class="field">
         <label for="adminUser">Username</label>
-        <input type="text" id="adminUser" value="" placeholder="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        <input type="text" id="adminUser" value="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
       </div>
       <div class="field">
         <label for="adminPass">Password</label>
         <div class="pass-group">
-          <input type="password" id="adminPass" value="" placeholder="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+          <input type="password" id="adminPass" value="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
           <button type="button" id="passVisibilityBtn" class="eye-toggle-btn" onclick="togglePasswordVisibility()" title="Show / Hide">🙈</button>
         </div>
       </div>
     </div>
     <div id="loginError" class="error-msg hidden">Invalid username or password.</div>
-    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-      <button class="btn btn-primary" onclick="handleAdminLogin()">Login</button>
+    <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="handleAdminLogin()">Sign In</button>
       <button class="btn btn-outline" onclick="closeAdminLogin()">Cancel</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       VIEW 2: ADMIN LINK STUDIO (ONLY LINK GENERATOR — NO BARCODE FORM)
-       ========================================================= -->
+  <!-- ADMIN LINK STUDIO -->
   <div id="adminStudioView" class="card hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-      <h2 style="margin:0;">🔗 Admin Link Studio <span class="badge">DULACHEM Sender</span></h2>
+    <div class="card-header">
+      <h2>🔗 Admin Client Link Studio <span class="badge">DULACHEM Issuer</span></h2>
       <button class="btn-danger-sm" onclick="handleAdminLogout()">Logout</button>
     </div>
-    <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
-      Enter the customer's <strong>Company / Brand Name</strong> below to create a locked client link.
+    <p class="section-desc">
+      Enter the client's <strong>Company / Brand Name</strong> to generate a locked link. Clients cannot alter the company name once issued.
     </p>
 
     <div class="field">
-      <label for="studioCompanyInput">Customer Company / Brand Name (ආයතනයේ නම)</label>
+      <label for="studioCompanyInput">Customer Company / Brand Name <span class="req-star">*</span></label>
       <div class="input-with-clear">
-        <input type="text" id="studioCompanyInput" placeholder="e.g., LANKA DEHYDRATED FOODS" oninput="onStudioCompanyChange()" />
+        <input type="text" id="studioCompanyInput" placeholder="e.g., CEYLON PREMIUM HARVEST" oninput="onStudioCompanyChange()" />
         <button type="button" class="clear-btn" onclick="clearField('studioCompanyInput'); onStudioCompanyChange();" title="Clear">×</button>
       </div>
     </div>
 
-    <div style="margin-top:12px;">
-      <button class="btn btn-primary" style="width:100%;" onclick="generateClientLink()">Generate Customer Link</button>
+    <div style="margin-top:14px;">
+      <button class="btn btn-primary" style="width:100%;" onclick="generateClientLink()">Generate Locked Customer Link</button>
     </div>
 
     <div id="generatedLinkBox" class="generated-link-box">
-      <div style="font-size:0.82rem; font-weight:700; color:#1e3a8a;">
-        ✅ Active Locked Client Link:
+      <div style="font-size:0.82rem; font-weight:700; color:#0369a1;">
+        ✅ Tamper-Locked Client Link Ready:
       </div>
       <a id="activeClientLink" href="#" target="_blank" rel="noopener"></a>
 
-      <div class="toggle-row" style="margin-bottom:12px; background:#fff;">
+      <div class="toggle-row" style="margin-bottom:14px; background:#fff;">
         <div>
-          <div style="font-weight:700; font-size:0.88rem;">Send via WhatsApp Switch</div>
-          <div style="font-size:0.76rem; color:var(--muted);">Sender Contact: 070 40 40 776 (+94 70 404 0776)</div>
+          <div style="font-weight:700; font-size:0.88rem;">Quick Send via WhatsApp Switch</div>
+          <div style="font-size:0.76rem; color:var(--text-secondary);">Issuer Line: 070 40 40 776 (+94 70 404 0776)</div>
         </div>
         <label class="switch" title="Open WhatsApp with link">
           <input type="checkbox" id="waSendSwitch" onchange="handleWhatsAppSwitch(this)" />
@@ -642,34 +742,32 @@ Export
       </div>
 
       <button class="btn btn-whatsapp" onclick="openWhatsAppShare()">
-        📲 Send Link on WhatsApp (070 40 40 776)
+        📲 Share Link on WhatsApp (070 40 40 776)
       </button>
     </div>
   </div>
 
-  <!-- =========================================================
-       VIEW 3: CLIENT / CUSTOMER BARCODE GENERATOR (NO PASSWORD)
-       ========================================================= -->
+  <!-- CLIENT BARCODE GENERATOR -->
   <div id="clientView">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <h2 style="margin:0;">🏷️ Production & Barcode Setup</h2>
-        <span id="companyLockBadge" class="badge badge-locked">🔒 Licensed Company</span>
+      <div class="card-header">
+        <h2>🏷️ Brand, Batch & Barcode Data</h2>
+        <span id="companyLockBadge" class="badge badge-locked">🔒 Licensed Brand</span>
       </div>
 
       <div class="form-grid">
         <div class="field">
-          <label for="companyName">Company / Brand Name (Locked)</label>
-          <input type="text" id="companyName" class="locked-company" readonly value="VIJALI (DULACHEM)" />
+          <label for="companyName">Company / Brand Name <span class="req-star">*</span> <span class="opt-tag">(Locked)</span></label>
+          <input type="text" id="companyName" class="locked-company" readonly tabindex="-1" value="VIJALI (DULACHEM)" />
         </div>
 
         <div class="field">
-          <label for="prodDate">Production / Pack Date (දිනය)</label>
-          <input type="date" id="prodDate" onchange="renderAll()" />
+          <label for="prodDate">MFG / Production Date <span class="req-star">*</span></label>
+          <input type="date" id="prodDate" onchange="onMfgDateChange()" />
         </div>
 
         <div class="field">
-          <label for="batchNumber">Batch Number (බැච් අංකය)</label>
+          <label for="batchNumber">Batch / Lot Number <span class="req-star">*</span></label>
           <div class="input-with-clear">
             <input type="text" id="batchNumber" value="B01" placeholder="e.g., B01" oninput="renderAll()" />
             <button type="button" class="clear-btn" onclick="clearField('batchNumber'); renderAll();" title="Clear">×</button>
@@ -677,41 +775,70 @@ Export
         </div>
 
         <div class="field">
-          <label for="materialName">Product / Material Name (නිෂ්පාදනය)</label>
+          <label for="expiryDate">EXP / Best Before <span class="opt-tag">(Optional • Default +6M)</span></label>
+          <input type="date" id="expiryDate" onchange="renderAll()" />
+        </div>
+
+        <div class="field">
+          <label for="gs1Barcode">GS1 / EAN-13 Code <span class="opt-tag">(Optional • Auto-validates EAN-13)</span></label>
           <div class="input-with-clear">
-            <input type="text" id="materialName" value="DEHYDRATED MANGO" placeholder="e.g., Dehydrated Pineapple" oninput="renderAll()" />
-            <button type="button" class="clear-btn" onclick="clearField('materialName'); renderAll();" title="Clear">×</button>
+            <input type="text" id="gs1Barcode" value="" placeholder="e.g., 4791234567890" oninput="renderAll()" />
+            <button type="button" class="clear-btn" onclick="clearField('gs1Barcode'); renderAll();" title="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="originCountry">Origin / Country <span class="opt-tag">(Optional • Default SL 479)</span></label>
+          <div class="input-with-clear">
+            <input type="text" id="originCountry" value="SL (479)" placeholder="e.g., SL (479) or blank" oninput="renderAll()" />
+            <button type="button" class="clear-btn" onclick="clearField('originCountry'); renderAll();" title="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="retailPrice">MRP / Retail Price <span class="opt-tag">(Optional • Blank if none)</span></label>
+          <div class="input-with-clear">
+            <input type="text" id="retailPrice" value="" placeholder="e.g., Rs. 450" oninput="renderAll()" />
+            <button type="button" class="clear-btn" onclick="clearField('retailPrice'); renderAll();" title="Clear">×</button>
           </div>
         </div>
       </div>
 
       <div class="quick-presets">
-        <span style="font-size:0.76rem; color:var(--muted); font-weight:700; align-self:center;">Quick Clear:</span>
-        <button type="button" class="chip" onclick="clearField('materialName'); renderAll();">Clear Product</button>
-        <button type="button" class="chip" onclick="clearField('batchNumber'); renderAll();">Clear Batch</button>
-        <button type="button" class="chip" onclick="setTodayDate(); renderAll();">Reset Date to Today</button>
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; align-self:center;">Quick Controls:</span>
+        <button type="button" class="chip" onclick="setExpiryPlusMonths(6); renderAll();">+6M EXP</button>
+        <button type="button" class="chip" onclick="setExpiryPlusMonths(12); renderAll();">+12M EXP</button>
+        <button type="button" class="chip" onclick="clearField('expiryDate'); renderAll();">Clear EXP</button>
+        <button type="button" class="chip" onclick="clearField('gs1Barcode'); renderAll();">Clear GS1</button>
+        <button type="button" class="chip" onclick="clearField('originCountry'); renderAll();">Clear Origin</button>
+        <button type="button" class="chip" onclick="clearField('retailPrice'); renderAll();">Clear Price</button>
+        <button type="button" class="chip" onclick="setTodayDate(); renderAll();">Reset Dates</button>
       </div>
     </div>
 
-    <!-- Packaging & Sticker Quantities -->
+    <!-- PRODUCT MIX WITH CUSTOM PER-ROW PRICE & SKU/GS1 -->
     <div class="card">
-      <h2>📦 Packaging Type, Weight & Sticker Count</h2>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
-        Add one or more packaging sizes (e.g., 50g × 12, 100g × 12). Each A4 sheet fits <strong>24 stickers (3 × 8 grid)</strong>.
+      <div class="card-header">
+        <h2>📦 Product Mix & Sticker Quantities</h2>
+        <span class="badge">24 Stickers / A4 Page</span>
+      </div>
+      <p class="section-desc">
+        Enter full product names (e.g., <strong>DEHYDRATED MANGO</strong>, <strong>KARAVILA</strong>, <strong>KARAPINCHA</strong>) and optional per-product Price or GS1/SKU. All encoded barcode text is rendered cleanly without truncation.
       </p>
 
       <div id="variantsContainer"></div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-        <button type="button" class="btn btn-outline" onclick="addVariantRow('Packet (පැකට්)', '100g', 12)">+ Add Weight / Size Row</button>
-        <button type="button" class="chip" onclick="addVariantRow('Packet (පැකට්)', '50g', 24)">+ 50g × 24 (1 Full Page)</button>
-        <button type="button" class="chip" onclick="addVariantRow('Bottle (බෝතල්)', '250g', 12)">+ Bottle 250g × 12</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="btn btn-outline" onclick="addVariantRow('MANGO', 'Packet', '100g', 12, '', '')">+ Add Product Row</button>
+        <button type="button" class="chip" onclick="addVariantRow('KARAVILA', 'Packet', '100g', 12, '', '')">+ Karavila (100g × 12)</button>
+        <button type="button" class="chip" onclick="addVariantRow('KARAPINCHA', 'Packet', '100g', 12, '', '')">+ Karapincha (100g × 12)</button>
+        <button type="button" class="chip" onclick="addVariantRow('DEHYDRATED MANGO', 'Packet', '50g', 12, '', '')">+ Dehydrated Mango (50g × 12)</button>
       </div>
 
       <div class="toggle-row">
         <div>
-          <div style="font-weight:700; font-size:0.88rem;">Start each weight / package row on a new A4 page</div>
-          <div style="font-size:0.76rem; color:var(--muted);">Turn ON to separate different weights onto separate A4 sheets</div>
+          <div style="font-weight:700; font-size:0.86rem;">Start each product row on a separate A4 page</div>
+          <div style="font-size:0.75rem; color:var(--text-secondary);">Leave OFF to pack multiple products together onto the same A4 sheet (up to 24 per page)</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="pageBreakToggle" onchange="renderAll()" />
@@ -720,68 +847,74 @@ Export
       </div>
     </div>
 
-    <!-- Action & Summary Strip -->
+    <!-- SUMMARY & EXPORT -->
     <div class="summary-strip">
-      <div class="summary-stats">
-        Total Stickers: <strong id="totalStickersCount">0</strong> &nbsp;|&nbsp;
-        A4 Pages: <strong id="totalPagesCount">0</strong> &nbsp;|&nbsp;
-        Size: <strong>64 × 34.875 mm</strong>
+      <div class="summary-metrics">
+        <div class="metric-item">
+          <span class="metric-label">Total Stickers</span>
+          <span class="metric-value" id="totalStickersCount">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">A4 Sheets</span>
+          <span class="metric-value" id="totalPagesCount">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Barcode Format</span>
+          <span class="metric-value neutral" id="activeFormatBadge">Code 128 (High-DPI)</span>
+        </div>
       </div>
       <button type="button" class="btn btn-accent" onclick="downloadA4PDF()" id="downloadPdfBtn">
-        📄 Save A4 PDF (210 × 297 mm)
+        📄 Download Print-Ready A4 PDF
       </button>
     </div>
 
-    <!-- Live A4 Sheet Preview -->
+    <!-- LIVE PREVIEW -->
     <div class="card">
-      <h2>🖨️ Live A4 Sticker Sheet Preview (3 Columns × 8 Rows = 24 / Page)</h2>
-      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-        Dashed lines show the <strong>0.35 mm single shared cut lines</strong> within 9 mm page margins. Code 128 barcode is POS / Food City scanner ready.
+      <div class="card-header">
+        <h2>🖨️ Live A4 Print Sheet Preview</h2>
+        <span class="badge">210 × 297 mm • 3×8 Grid</span>
+      </div>
+      <p class="section-desc">
+        Every barcode is generated with high quiet-zone margins and crisp black bars so scanner apps and laser/POS scanners read the exact string shown below each barcode.
       </p>
-      <div id="previewContainer" class="preview-wrapper"></div>
+      <div id="previewContainer" class="preview-wrapper" style="text-align:center;"></div>
     </div>
   </div>
 
   <div class="footer-note">
-    VIJALI (DULACHEM) Batch Barcode System • Support WhatsApp: 070 40 40 776 (+94 70 404 0776)
+    <strong>VIJALI (DULACHEM)</strong> Commercial Barcode Studio • WhatsApp Support: <strong>070 40 40 776</strong> (+94 70 404 0776)
   </div>
 </div>
 
-<!-- Hidden offscreen canvas for rendering crisp high-DPI Code 128 barcodes -->
 <canvas id="barcodeCanvas" style="display:none;"></canvas>
 
 <script>
-  // =========================================================================
-  // CONSTANTS & CREDENTIALS
-  // =========================================================================
   const ADMIN_USERNAME = "admin";
   const ADMIN_PASSWORD = "dulachem2026";
   const OWNER_WHATSAPP_DISPLAY = "070 40 40 776";
   const OWNER_WHATSAPP_INTL = "94704040776";
 
-  // A4 & Sticker Geometry (in mm)
   const A4_WIDTH_MM = 210;
   const A4_HEIGHT_MM = 297;
   const MARGIN_MM = 9;
   const COLS = 3;
   const ROWS = 8;
-  const STICKERS_PER_PAGE = COLS * ROWS; // 24
-  const STICKER_W_MM = (A4_WIDTH_MM - 2 * MARGIN_MM) / COLS;   // 64 mm
-  const STICKER_H_MM = (A4_HEIGHT_MM - 2 * MARGIN_MM) / ROWS;  // 34.875 mm
+  const STICKERS_PER_PAGE = COLS * ROWS;
+  const STICKER_W_MM = (A4_WIDTH_MM - 2 * MARGIN_MM) / COLS;
+  const STICKER_H_MM = (A4_HEIGHT_MM - 2 * MARGIN_MM) / ROWS;
 
   let isAdminAuthenticated = false;
+  let lockedCompanyState = "VIJALI (DULACHEM)";
   let variantIdCounter = 0;
   const barcodeImageCache = {};
 
-  // =========================================================================
-  // INITIALIZATION & URL HASH PARSING (#c=<encoded_company>)
-  // =========================================================================
   window.addEventListener("DOMContentLoaded", () => {
     setTodayDate();
     applyCompanyFromHash();
+    enforceCompanyLock();
 
-    addVariantRow("Packet (පැකට්)", "50g", 12);
-    addVariantRow("Packet (පැකට්)", "100g", 12);
+    addVariantRow("MANGO", "Packet", "100g", 12, "", "");
+    addVariantRow("KARAVILA", "Packet", "100g", 12, "", "");
 
     renderAll();
   });
@@ -801,16 +934,40 @@ Export
       try {
         const decodedCompany = decodeURIComponent(match[1]).trim();
         if (decodedCompany) {
-          companyInput.value = decodedCompany;
-          badge.textContent = "🔒 Locked: " + decodedCompany;
+          lockedCompanyState = decodedCompany;
+          companyInput.value = lockedCompanyState;
+          companyInput.readOnly = true;
+          badge.textContent = "🔒 Locked: " + lockedCompanyState;
           return;
         }
       } catch (e) {
         console.error("Invalid company encoding in URL hash", e);
       }
     }
-    companyInput.value = "VIJALI (DULACHEM)";
+    lockedCompanyState = "VIJALI (DULACHEM)";
+    companyInput.value = lockedCompanyState;
+    companyInput.readOnly = true;
     badge.textContent = "🔒 Licensed Brand";
+  }
+
+  function enforceCompanyLock() {
+    const companyInput = document.getElementById("companyName");
+    if (!companyInput) return;
+
+    const restoreLock = () => {
+      if (companyInput.value !== lockedCompanyState) {
+        companyInput.value = lockedCompanyState;
+      }
+      if (!companyInput.readOnly) {
+        companyInput.readOnly = true;
+      }
+    };
+
+    companyInput.addEventListener("input", restoreLock);
+    companyInput.addEventListener("change", restoreLock);
+
+    const observer = new MutationObserver(restoreLock);
+    observer.observe(companyInput, { attributes: true, attributeFilter: ["readonly", "value", "disabled"] });
   }
 
   function setTodayDate() {
@@ -819,9 +976,30 @@ Export
     const mm = String(today.getMonth() + 1).padStart(2, "0");
     const dd = String(today.getDate()).padStart(2, "0");
     document.getElementById("prodDate").value = `${yyyy}-${mm}-${dd}`;
+    setExpiryPlusMonths(6);
+  }
+
+  function setExpiryPlusMonths(monthsToAdd) {
+    const prodVal = document.getElementById("prodDate").value;
+    const baseDate = prodVal ? new Date(prodVal + "T00:00:00") : new Date();
+    if (isNaN(baseDate.getTime())) return;
+    const expDate = new Date(baseDate.getFullYear(), baseDate.getMonth() + monthsToAdd, baseDate.getDate());
+    const yyyy = expDate.getFullYear();
+    const mm = String(expDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(expDate.getDate()).padStart(2, "0");
+    document.getElementById("expiryDate").value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function onMfgDateChange() {
+    const expEl = document.getElementById("expiryDate");
+    if (!expEl.value) {
+      setExpiryPlusMonths(6);
+    }
+    renderAll();
   }
 
   function clearField(id) {
+    if (id === "companyName") return;
     const el = document.getElementById(id);
     if (el && !el.readOnly) {
       el.value = "";
@@ -829,20 +1007,15 @@ Export
     }
   }
 
-  // =========================================================================
-  // ADMIN LOGIN & LINK STUDIO LOGIC
-  // =========================================================================
   function togglePasswordVisibility() {
     const passInput = document.getElementById("adminPass");
     const btn = document.getElementById("passVisibilityBtn");
     if (passInput.type === "password") {
       passInput.type = "text";
       btn.textContent = "👁️";
-      btn.title = "Hide Password";
     } else {
       passInput.type = "password";
       btn.textContent = "🙈";
-      btn.title = "Show Password";
     }
   }
 
@@ -893,7 +1066,6 @@ Export
       err.classList.add("hidden");
       document.getElementById("adminUser").value = "";
       document.getElementById("adminPass").value = "";
-
       document.getElementById("adminLoginView").classList.add("hidden");
       document.getElementById("clientView").classList.add("hidden");
       document.getElementById("adminStudioView").classList.remove("hidden");
@@ -943,12 +1115,9 @@ Export
   function openWhatsAppShare() {
     const linkEl = document.getElementById("activeClientLink");
     const company = document.getElementById("studioCompanyInput").value.trim();
-    const url = linkEl.href;
-
-    if (!url || url === "#") {
+    if (!linkEl.href || linkEl.href === "#") {
       generateClientLink();
     }
-
     const finalUrl = document.getElementById("activeClientLink").href;
     const message =
       `VIJALI (DULACHEM) — Barcode Generator Link
@@ -962,14 +1131,17 @@ ${finalUrl}
 ` +
       `Support / Contact: ${OWNER_WHATSAPP_DISPLAY}`;
 
-    const waUrl = `https://wa.me/${OWNER_WHATSAPP_INTL}?text=${encodeURIComponent(message)}`;
-    window.open(waUrl, "_blank", "noopener");
+    window.open(`https://wa.me/${OWNER_WHATSAPP_INTL}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
   }
 
-  // =========================================================================
-  // DYNAMIC PACKAGING / WEIGHT ROWS
-  // =========================================================================
-  function addVariantRow(defaultPkg = "Packet (පැකට්)", defaultWeight = "100g", defaultQty = 12) {
+  function addVariantRow(
+    defaultProduct = "MANGO",
+    defaultPkg = "Packet",
+    defaultWeight = "100g",
+    defaultQty = 12,
+    defaultPrice = "",
+    defaultCode = ""
+  ) {
     variantIdCounter++;
     const rowId = `variant_${variantIdCounter}`;
     const container = document.getElementById("variantsContainer");
@@ -978,22 +1150,31 @@ ${finalUrl}
     row.className = "variant-row";
     row.id = rowId;
     row.innerHTML = `
+      <div class="field row-item-full">
+        <label>Product / Item <span class="req-star">*</span></label>
+        <input type="text" class="var-product" value="${escapeHtml(defaultProduct)}" placeholder="e.g. MANGO, KARAVILA" oninput="renderAll()" />
+      </div>
       <div class="field">
-        <label>Packaging (ඇසුරුම)</label>
+        <label>Packaging <span class="opt-tag">(Opt)</span></label>
         <select class="var-pkg" onchange="renderAll()">
-          <option value="Packet (පැකට්)" ${defaultPkg.includes("Packet") ? "selected" : ""}>Packet (පැකට්)</option>
-          <option value="Bottle (බෝතල්)" ${defaultPkg.includes("Bottle") ? "selected" : ""}>Bottle (බෝතල්)</option>
+          <option value="Packet" ${defaultPkg === "Packet" ? "selected" : ""}>Packet</option>
+          <option value="Bottle" ${defaultPkg === "Bottle" ? "selected" : ""}>Bottle</option>
           <option value="Pouch" ${defaultPkg === "Pouch" ? "selected" : ""}>Pouch</option>
           <option value="Jar" ${defaultPkg === "Jar" ? "selected" : ""}>Jar</option>
+          <option value="" ${defaultPkg === "" ? "selected" : ""}>None</option>
         </select>
       </div>
       <div class="field">
-        <label>Weight / Vol (බර)</label>
-        <input type="text" class="var-weight" value="${defaultWeight}" placeholder="e.g. 50g, 250ml" oninput="renderAll()" />
+        <label>Weight <span class="opt-tag">(Opt)</span></label>
+        <input type="text" class="var-weight" value="${escapeHtml(defaultWeight)}" placeholder="100g" oninput="renderAll()" />
       </div>
       <div class="field">
-        <label>Stickers (ගණන)</label>
-        <input type="number" class="var-qty" value="${defaultQty}" min="1" max="1200" oninput="renderAll()" />
+        <label>Row Price/SKU <span class="opt-tag">(Opt)</span></label>
+        <input type="text" class="var-extra" value="${escapeHtml(defaultPrice || defaultCode)}" placeholder="Rs. 450 / SKU" oninput="renderAll()" />
+      </div>
+      <div class="field">
+        <label>Stickers <span class="req-star">*</span></label>
+        <input type="number" class="var-qty" value="${defaultQty}" min="0" max="2000" oninput="renderAll()" />
       </div>
       <div class="row-remove-wrap">
         <button type="button" class="btn-danger-sm" onclick="removeVariantRow('${rowId}')" title="Remove Row">✕</button>
@@ -1006,7 +1187,7 @@ ${finalUrl}
   function removeVariantRow(rowId) {
     const container = document.getElementById("variantsContainer");
     if (container.children.length <= 1) {
-      alert("At least one packaging/weight row is required.");
+      alert("At least one product row is required.");
       return;
     }
     const el = document.getElementById(rowId);
@@ -1014,9 +1195,6 @@ ${finalUrl}
     renderAll();
   }
 
-  // =========================================================================
-  // BARCODE DATA ENCODING & CODE 128 GENERATION
-  // =========================================================================
   function sanitizeCode128(str) {
     return (str || "")
       .normalize("NFD")
@@ -1025,59 +1203,131 @@ ${finalUrl}
       .trim();
   }
 
-  function buildBarcodePayload(company, material, pkgType, weight, dateStr, batch) {
-    const compCode = sanitizeCode128(company).toUpperCase().replace(/\s+/g, "").slice(0, 12) || "VIJALI";
-    const matCode = sanitizeCode128(material).toUpperCase().replace(/\s+/g, "").slice(0, 12) || "PRODUCT";
-    const pkgShort = pkgType.toLowerCase().includes("bottle") ? "BTL" : "PKT";
-    const wtCode = sanitizeCode128(weight).toUpperCase().replace(/\s+/g, "").slice(0, 8) || "STD";
-    const dateCode = (dateStr || "").replace(/-/g, "").slice(0, 8) || "20260101";
-    const batchCode = sanitizeCode128(batch).toUpperCase().replace(/\s+/g, "").slice(0, 8) || "B01";
-
-    return `${compCode}-${matCode}-${pkgShort}${wtCode}-${dateCode}-${batchCode}`;
+  // Compute valid EAN-13 check digit for 12-digit input
+  function calcEan13CheckDigit(twelveDigits) {
+    let sum = 0;
+    for (let i = 0; i < 12; i++) {
+      const d = parseInt(twelveDigits[i], 10);
+      sum += (i % 2 === 0) ? d : d * 3;
+    }
+    return String((10 - (sum % 10)) % 10);
   }
 
-  function getBarcodeDataURL(codeValue) {
-    if (barcodeImageCache[codeValue]) {
-      return barcodeImageCache[codeValue];
+  function normalizeEan13(rawDigits) {
+    const digits = (rawDigits || "").replace(/\D/g, "");
+    if (digits.length === 13) {
+      const expected = calcEan13CheckDigit(digits.slice(0, 12));
+      return digits[12] === expected ? digits : digits.slice(0, 12) + expected;
+    }
+    if (digits.length === 12) {
+      return digits + calcEan13CheckDigit(digits);
+    }
+    return null;
+  }
+
+  // Clean, scanner-friendly barcode payload without cutting off batch or expiry
+  function buildBarcodeSpec(company, material, pkgType, weight, dateStr, expStr, batch, gs1Code) {
+    const cleanGs1 = (gs1Code || "").replace(/\s+/g, "");
+    const ean13 = normalizeEan13(cleanGs1);
+    const batchCode = sanitizeCode128(batch).toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 10) || "B01";
+    const expCode = (expStr || "").replace(/-/g, "").slice(0, 8);
+    const dateCode = (dateStr || "").replace(/-/g, "").slice(0, 8) || "20261215";
+
+    if (ean13 && !expCode && batchCode === "B01") {
+      return { format: "EAN13", value: ean13 };
+    }
+
+    const basePrefix = ean13
+      ? ean13
+      : (() => {
+          const compShort = sanitizeCode128(company).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || "VIJALI";
+          const matShort = sanitizeCode128(material).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) || "ITEM";
+          const pkgShort = pkgType ? (pkgType.toLowerCase().includes("bottle") ? "BTL" : pkgType.toUpperCase().slice(0, 3)) : "";
+          const wtShort = sanitizeCode128(weight).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
+          return [compShort, matShort, `${pkgShort}${wtShort}`].filter(Boolean).join("-");
+        })();
+
+    const tail = [dateCode, expCode ? `E${expCode}` : "", batchCode].filter(Boolean).join("-");
+    return {
+      format: "CODE128",
+      value: `${basePrefix}-${tail}`
+    };
+  }
+
+  function getBarcodeDataURL(spec) {
+    const cacheKey = `${spec.format}::${spec.value}`;
+    if (barcodeImageCache[cacheKey]) {
+      return barcodeImageCache[cacheKey];
     }
     const canvas = document.getElementById("barcodeCanvas");
     try {
-      JsBarcode(canvas, codeValue, {
-        format: "CODE128",
-        lineColor: "#000000",
-        background: "#ffffff",
-        width: 2.2,
-        height: 54,
-        displayValue: false,
-        margin: 10
-      });
+      if (spec.format === "EAN13") {
+        JsBarcode(canvas, spec.value, {
+          format: "EAN13",
+          lineColor: "#000000",
+          background: "#ffffff",
+          width: 2.5,
+          height: 62,
+          displayValue: false,
+          margin: 12
+        });
+      } else {
+        JsBarcode(canvas, spec.value, {
+          format: "CODE128",
+          lineColor: "#000000",
+          background: "#ffffff",
+          width: 2.1,
+          height: 58,
+          displayValue: false,
+          margin: 12
+        });
+      }
       const dataUrl = canvas.toDataURL("image/png");
-      barcodeImageCache[codeValue] = dataUrl;
+      barcodeImageCache[cacheKey] = dataUrl;
       return dataUrl;
     } catch (e) {
-      console.error("Barcode generation error:", e);
-      return "";
+      // Fallback to CODE128 if EAN13 fails
+      try {
+        JsBarcode(canvas, spec.value, {
+          format: "CODE128",
+          lineColor: "#000000",
+          background: "#ffffff",
+          width: 2.0,
+          height: 58,
+          displayValue: false,
+          margin: 12
+        });
+        const dataUrl = canvas.toDataURL("image/png");
+        barcodeImageCache[cacheKey] = dataUrl;
+        return dataUrl;
+      } catch (err2) {
+        console.error("Barcode generation error:", err2);
+        return "";
+      }
     }
   }
 
-  // =========================================================================
-  // BUILD STICKER ITEMS & PAGINATE INTO A4 PAGES (24 PER PAGE)
-  // =========================================================================
   function collectPages() {
-    const company = document.getElementById("companyName").value.trim() || "VIJALI";
+    const company = lockedCompanyState || "VIJALI (DULACHEM)";
     const dateStr = document.getElementById("prodDate").value || "";
+    const expStr = document.getElementById("expiryDate").value || "";
     const batch = document.getElementById("batchNumber").value.trim() || "B01";
-    const material = document.getElementById("materialName").value.trim() || "PRODUCT";
+    const gs1Code = document.getElementById("gs1Barcode").value.trim() || "";
+    const originCountry = document.getElementById("originCountry").value.trim() || "";
+    const globalPrice = document.getElementById("retailPrice").value.trim() || "";
     const pageBreakPerRow = document.getElementById("pageBreakToggle").checked;
 
     const rows = Array.from(document.querySelectorAll(".variant-row"));
     const pages = [];
     let currentPage = [];
     let totalStickers = 0;
+    let activeFormat = "CODE128";
 
     rows.forEach((row) => {
+      const material = row.querySelector(".var-product").value.trim() || "ITEM";
       const pkg = row.querySelector(".var-pkg").value;
       const weight = row.querySelector(".var-weight").value.trim() || "";
+      const rowExtra = row.querySelector(".var-extra").value.trim() || "";
       const qty = Math.max(0, Math.min(2000, parseInt(row.querySelector(".var-qty").value, 10) || 0));
 
       if (qty === 0) return;
@@ -1087,9 +1337,11 @@ ${finalUrl}
         currentPage = [];
       }
 
-      const codeValue = buildBarcodePayload(company, material, pkg, weight, dateStr, batch);
-      const barcodeImg = getBarcodeDataURL(codeValue);
-      const pkgShortLabel = pkg.split(" ")[0];
+      const spec = buildBarcodeSpec(company, material, pkg, weight, dateStr, expStr, batch, gs1Code);
+      activeFormat = spec.format;
+      const barcodeImg = getBarcodeDataURL(spec);
+      const pkgShortLabel = pkg ? pkg.split(" ")[0] : "";
+      const priceLabel = rowExtra || globalPrice;
 
       for (let i = 0; i < qty; i++) {
         if (currentPage.length === STICKERS_PER_PAGE) {
@@ -1102,8 +1354,11 @@ ${finalUrl}
           pkgShortLabel,
           weight,
           dateStr,
+          expStr,
           batch,
-          codeValue,
+          originCountry,
+          priceLabel,
+          codeValue: spec.value,
           barcodeImg
         });
         totalStickers++;
@@ -1114,26 +1369,28 @@ ${finalUrl}
       pages.push(currentPage);
     }
 
-    return { pages, totalStickers };
+    return { pages, totalStickers, activeFormat };
   }
 
   function renderAll() {
-    const { pages, totalStickers } = collectPages();
+    const { pages, totalStickers, activeFormat } = collectPages();
     document.getElementById("totalStickersCount").textContent = totalStickers;
     document.getElementById("totalPagesCount").textContent = pages.length;
+    document.getElementById("activeFormatBadge").textContent =
+      activeFormat === "EAN13" ? "EAN-13 (POS Ready)" : "Code 128 (Full Batch)";
 
     const previewContainer = document.getElementById("previewContainer");
     previewContainer.innerHTML = "";
 
     if (pages.length === 0) {
-      previewContainer.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px;">Enter a sticker quantity greater than 0 to preview A4 sheets.</p>`;
+      previewContainer.innerHTML = `<p style="text-align:center; color:var(--text-secondary); padding:24px;">Enter a sticker quantity greater than 0 to preview A4 sheets.</p>`;
       return;
     }
 
     pages.forEach((pageStickers, pageIndex) => {
       const label = document.createElement("div");
       label.className = "page-label";
-      label.textContent = `Page ${pageIndex + 1} of ${pages.length} (${pageStickers.length} / 24 Stickers)`;
+      label.textContent = `A4 Sheet ${pageIndex + 1} of ${pages.length} • ${pageStickers.length} / 24 Stickers`;
       previewContainer.appendChild(label);
 
       const pageDiv = document.createElement("div");
@@ -1149,10 +1406,18 @@ ${finalUrl}
           cell.className = "sticker-cell empty";
         } else {
           cell.className = "sticker-cell";
+          const packStr = [st.pkgShortLabel, st.weight].filter(Boolean).join(" ");
+          const line2Parts = [st.material, packStr, st.priceLabel, st.originCountry].filter(Boolean);
+          const line3Parts = [
+            st.dateStr ? `MFG:${st.dateStr}` : "",
+            st.expStr ? `EXP:${st.expStr}` : "",
+            st.batch ? `B:${st.batch}` : ""
+          ].filter(Boolean);
+
           cell.innerHTML = `
             <div class="st-company">${escapeHtml(st.company)}</div>
-            <div class="st-meta">${escapeHtml(st.material)} • ${escapeHtml(st.pkgShortLabel)} ${escapeHtml(st.weight)}</div>
-            <div class="st-meta">Date: ${escapeHtml(st.dateStr)} | Batch: ${escapeHtml(st.batch)}</div>
+            <div class="st-meta">${escapeHtml(line2Parts.join(" | "))}</div>
+            <div class="st-meta">${escapeHtml(line3Parts.join(" "))}</div>
             <img class="st-barcode-img" src="${st.barcodeImg}" alt="Barcode" />
             <div class="st-human">${escapeHtml(st.codeValue)}</div>
           `;
@@ -1173,9 +1438,20 @@ ${finalUrl}
       .replace(/"/g, "&quot;");
   }
 
-  // =========================================================================
-  // EXACT 210mm x 297mm A4 PDF EXPORT (WITH 0.35mm SINGLE SHARED CUT LINES)
-  // =========================================================================
+  // Fit text dynamically inside sticker width so human-readable barcode text never clips
+  function drawFittedCenteredText(doc, text, centerX, y, maxWidthMM, fontName, fontStyle, initialSize) {
+    const str = String(text || "");
+    if (!str) return;
+    let size = initialSize;
+    doc.setFont(fontName, fontStyle);
+    doc.setFontSize(size);
+    while (size > 4.0 && doc.getTextWidth(str) > maxWidthMM) {
+      size -= 0.25;
+      doc.setFontSize(size);
+    }
+    doc.text(str, centerX, y, { align: "center" });
+  }
+
   function downloadA4PDF() {
     const { pages, totalStickers } = collectPages();
     if (totalStickers === 0) {
@@ -1185,7 +1461,7 @@ ${finalUrl}
 
     const btn = document.getElementById("downloadPdfBtn");
     const origText = btn.textContent;
-    btn.textContent = "⏳ Building A4 PDF...";
+    btn.textContent = "⏳ Generating A4 PDF...";
     btn.disabled = true;
 
     setTimeout(() => {
@@ -1196,6 +1472,8 @@ ${finalUrl}
           unit: "mm",
           format: [A4_WIDTH_MM, A4_HEIGHT_MM]
         });
+
+        const textMaxW = STICKER_W_MM - 4.0; // 60 mm safe width inside 64 mm sticker
 
         pages.forEach((pageStickers, pageIdx) => {
           if (pageIdx > 0) {
@@ -1210,33 +1488,37 @@ ${finalUrl}
             const centerX = x + STICKER_W_MM / 2;
 
             doc.setTextColor(0, 0, 0);
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.2);
-            doc.text(st.company.toUpperCase().slice(0, 26), centerX, y + 4.3, { align: "center" });
 
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(6.8);
-            const line2 = `${st.material.slice(0, 20)} | ${st.pkgShortLabel} ${st.weight}`;
-            doc.text(line2, centerX, y + 7.6, { align: "center" });
+            // 1. Locked Company Name
+            drawFittedCenteredText(doc, st.company.toUpperCase(), centerX, y + 3.6, textMaxW, "helvetica", "bold", 7.6);
 
-            doc.setFont("helvetica", "normal");
-            doc.setFontSize(6.3);
-            const line3 = `Date: ${st.dateStr}   Batch: ${st.batch}`;
-            doc.text(line3, centerX, y + 10.6, { align: "center" });
+            // 2. Product + Pack/Weight + Price/SKU + Origin
+            const packStr = [st.pkgShortLabel, st.weight].filter(Boolean).join(" ");
+            const line2 = [st.material, packStr, st.priceLabel, st.originCountry].filter(Boolean).join(" | ");
+            drawFittedCenteredText(doc, line2, centerX, y + 6.7, textMaxW, "helvetica", "bold", 6.0);
 
-            const bcWidth = 48;
+            // 3. MFG, EXP & Batch
+            const line3 = [
+              st.dateStr ? `MFG:${st.dateStr}` : "",
+              st.expStr ? `EXP:${st.expStr}` : "",
+              st.batch ? `B:${st.batch}` : ""
+            ].filter(Boolean).join(" ");
+            drawFittedCenteredText(doc, line3, centerX, y + 9.5, textMaxW, "helvetica", "normal", 5.6);
+
+            // 4. Crisp High-Contrast Barcode Image
+            const bcWidth = 54;
             const bcHeight = 16.5;
             const bcX = x + (STICKER_W_MM - bcWidth) / 2;
-            const bcY = y + 11.8;
+            const bcY = y + 10.6;
             if (st.barcodeImg) {
               doc.addImage(st.barcodeImg, "PNG", bcX, bcY, bcWidth, bcHeight);
             }
 
-            doc.setFont("courier", "bold");
-            doc.setFontSize(5.7);
-            doc.text(st.codeValue, centerX, y + 31.3, { align: "center" });
+            // 5. Full Human-Readable Barcode String (auto-scaled so nothing is cut off)
+            drawFittedCenteredText(doc, st.codeValue, centerX, y + 31.3, textMaxW, "courier", "bold", 5.3);
           });
 
+          // 0.35mm single shared cut lines
           doc.setDrawColor(110, 110, 110);
           doc.setLineWidth(0.35);
           doc.setLineDashPattern([1.8, 1.4], 0);
@@ -1254,15 +1536,14 @@ ${finalUrl}
           doc.setLineDashPattern([], 0);
         });
 
-        const companySlug = (document.getElementById("companyName").value.trim() || "VIJALI")
+        const companySlug = (lockedCompanyState || "VIJALI")
           .replace(/[^a-zA-Z0-9]+/g, "_")
           .replace(/^_|_$/g, "");
         const batchSlug = (document.getElementById("batchNumber").value.trim() || "B01")
           .replace(/[^a-zA-Z0-9]+/g, "_");
         const dateSlug = (document.getElementById("prodDate").value || "2026").replace(/-/g, "");
 
-        const filename = `${companySlug}_${batchSlug}_${dateSlug}_A4_Barcodes.pdf`;
-        doc.save(filename);
+        doc.save(`${companySlug}_${batchSlug}_${dateSlug}_A4_Barcodes.pdf`);
       } catch (err) {
         console.error(err);
         alert("Failed to generate PDF: " + err.message);
