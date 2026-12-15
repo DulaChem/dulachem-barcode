@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VIJALI (DULACHEM) — Complete Batch & GS1 Barcode Studio</title>
+  <title>VIJALI (DULACHEM) — Smart Batch & GS1 Barcode Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -140,7 +140,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 22px auto;
       padding: 0 16px;
     }
@@ -212,11 +212,11 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -229,16 +229,16 @@
     .opt-tag {
       font-weight: 500;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     input, select {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border-mid);
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: var(--text-main);
       background: #fff;
       transition: all 0.18s ease;
@@ -268,19 +268,19 @@
     }
 
     .input-with-clear input {
-      padding-right: 38px;
+      padding-right: 34px;
     }
 
     .clear-btn {
       position: absolute;
-      right: 9px;
+      right: 8px;
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
       color: #475569;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -316,9 +316,9 @@
     .btn {
       border: none;
       border-radius: var(--radius-md);
-      padding: 12px 18px;
+      padding: 11px 16px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -326,6 +326,10 @@
       justify-content: center;
       gap: 8px;
       transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
     }
 
     .btn-primary {
@@ -356,39 +360,92 @@
       border: 1.5px solid #0d9488;
     }
 
-    .btn-danger-sm {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      padding: 9px 11px;
+    .btn-outline:hover {
+      background: var(--brand-teal-soft);
+    }
+
+    .btn-mini {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
       border-radius: var(--radius-sm);
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .variant-row {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr 0.9fr 0.95fr 0.75fr auto;
-      gap: 9px;
-      align-items: end;
+    .btn-mini:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-danger-sm {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Item / Product Card Block */
+    .item-block {
       background: var(--bg-subtle);
-      padding: 12px;
+      border: 1.5px solid var(--border-light);
+      border-left: 4px solid var(--brand-teal);
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .item-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-title-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--brand-emerald);
+      background: var(--brand-teal-soft);
+      border: 1px solid #a7f3d0;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .item-grid-row1 {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.9fr 1fr 0.75fr;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
-    @media (max-width: 780px) {
-      .variant-row {
+    .item-grid-row2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .item-grid-row1 {
         grid-template-columns: 1fr 1fr;
       }
-      .variant-row .row-item-full {
-        grid-column: span 2;
+      .item-grid-row2 {
+        grid-template-columns: 1fr 1fr;
       }
-      .variant-row .row-remove-wrap {
-        grid-column: span 2;
-        display: flex;
-        justify-content: flex-end;
+    }
+
+    @media (max-width: 520px) {
+      .item-grid-row1,
+      .item-grid-row2 {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -399,6 +456,7 @@
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px dashed var(--border-light);
+      align-items: center;
     }
 
     .chip {
@@ -410,6 +468,7 @@
       font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .chip:hover {
@@ -513,7 +572,7 @@
     .summary-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
       align-items: center;
     }
 
@@ -539,12 +598,12 @@
 
     .metric-value.neutral {
       color: #f8fafc;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .preview-wrapper {
       overflow-x: auto;
-      padding: 12px;
+      padding: 14px;
       background: #e2e8f0;
       border-radius: var(--radius-md);
       border: inset 1px solid #cbd5e1;
@@ -557,7 +616,7 @@
       background: #fff;
       border: 1px solid #94a3b8;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
-      padding: 16px;
+      padding: 14px;
       aspect-ratio: 210 / 297;
       display: flex;
       flex-direction: column;
@@ -568,7 +627,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: #334155;
-      background: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.92);
       display: inline-block;
       padding: 3px 12px;
       border-radius: 999px;
@@ -587,7 +646,7 @@
     .sticker-cell {
       border-right: 1px dashed #64748b;
       border-bottom: 1px dashed #64748b;
-      padding: 2px 3px;
+      padding: 2px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -595,6 +654,7 @@
       text-align: center;
       overflow: hidden;
       background: #fff;
+      gap: 0.5px;
     }
 
     .sticker-cell.empty {
@@ -602,10 +662,21 @@
     }
 
     .st-company {
-      font-size: clamp(6.2px, 1.15vw, 9px);
+      font-size: clamp(6px, 1.1vw, 8.6px);
       font-weight: 800;
       text-transform: uppercase;
       color: #000;
+      line-height: 1.06;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .st-product-line {
+      font-size: clamp(5.8px, 1.05vw, 8.2px);
+      font-weight: 800;
+      color: #0f172a;
       line-height: 1.08;
       white-space: nowrap;
       overflow: hidden;
@@ -614,10 +685,10 @@
     }
 
     .st-meta {
-      font-size: clamp(5.2px, 0.92vw, 7.2px);
+      font-size: clamp(5px, 0.88vw, 6.9px);
       font-weight: 600;
       color: #1e293b;
-      line-height: 1.12;
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -626,13 +697,13 @@
 
     .st-barcode-img {
       width: 94%;
-      max-height: 44%;
+      max-height: 36%;
       object-fit: contain;
       margin: 1px 0;
     }
 
     .st-human {
-      font-size: clamp(4.8px, 0.85vw, 6.4px);
+      font-size: clamp(4.7px, 0.82vw, 6.2px);
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       color: #000;
@@ -668,8 +739,8 @@
   <div class="brand-title">
     <div class="brand-emblem">V</div>
     <div class="brand-text">
-      <h1>VIJALI (DULACHEM) <span class="brand-pill">COMPLETE STUDIO</span></h1>
-      <span>Scannable Batch & GS1 Barcode A4 PDF Generator</span>
+      <h1>VIJALI (DULACHEM) <span class="brand-pill">SMART SETS</span></h1>
+      <span>Common Company & GS1 • Independent Product Sets (24 Stickers / A4)</span>
     </div>
   </div>
   <button id="headerModeBtn" class="btn-ghost" onclick="toggleAdminModal()">Admin Login</button>
@@ -749,96 +820,74 @@
 
   <!-- CLIENT BARCODE GENERATOR -->
   <div id="clientView">
+
+    <!-- 1. COMMON BRAND & GS1 BARCODE -->
     <div class="card">
       <div class="card-header">
-        <h2>🏷️ Brand, Batch & Barcode Data</h2>
+        <h2>🏢 Common Company & GS1 Barcode</h2>
         <span id="companyLockBadge" class="badge badge-locked">🔒 Licensed Brand</span>
       </div>
+      <p class="section-desc">
+        <strong>Company Name</strong> is locked as common across all stickers. <strong>GS1 / EAN-13</strong> can also be set once here as common (and overridden per item below if needed). All product details — <strong>Price, Weight, Packaging (Pouch / Packet / Bottle / Box), MFG Date, EXP Date, Batch & Qty</strong> — are configured independently per item below.
+      </p>
 
       <div class="form-grid">
         <div class="field">
-          <label for="companyName">Company / Brand Name <span class="req-star">*</span> <span class="opt-tag">(Locked)</span></label>
+          <label for="companyName">Company / Brand Name <span class="req-star">*</span> <span class="opt-tag">(Common • Locked)</span></label>
           <input type="text" id="companyName" class="locked-company" readonly tabindex="-1" value="VIJALI (DULACHEM)" />
         </div>
 
         <div class="field">
-          <label for="prodDate">MFG / Production Date <span class="req-star">*</span></label>
-          <input type="date" id="prodDate" onchange="onMfgDateChange()" />
-        </div>
-
-        <div class="field">
-          <label for="batchNumber">Batch / Lot Number <span class="req-star">*</span></label>
+          <label for="commonGs1">Common GS1 / EAN-13 Number <span class="opt-tag">(12 or 13 digits • Optional)</span></label>
           <div class="input-with-clear">
-            <input type="text" id="batchNumber" value="B01" placeholder="e.g., B01" oninput="renderAll()" />
-            <button type="button" class="clear-btn" onclick="clearField('batchNumber'); renderAll();" title="Clear">×</button>
+            <input type="text" id="commonGs1" value="" placeholder="e.g., 4792100001234" oninput="renderAll()" />
+            <button type="button" class="clear-btn" onclick="clearField('commonGs1'); renderAll();" title="Clear">×</button>
           </div>
         </div>
 
         <div class="field">
-          <label for="expiryDate">EXP / Best Before <span class="opt-tag">(Optional • Default +6M)</span></label>
-          <input type="date" id="expiryDate" onchange="renderAll()" />
-        </div>
-
-        <div class="field">
-          <label for="gs1Barcode">GS1 / EAN-13 Code <span class="opt-tag">(Optional • Auto-validates EAN-13)</span></label>
+          <label for="commonOrigin">Origin / Country <span class="opt-tag">(Optional • SL 479)</span></label>
           <div class="input-with-clear">
-            <input type="text" id="gs1Barcode" value="" placeholder="e.g., 4791234567890" oninput="renderAll()" />
-            <button type="button" class="clear-btn" onclick="clearField('gs1Barcode'); renderAll();" title="Clear">×</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="originCountry">Origin / Country <span class="opt-tag">(Optional • Default SL 479)</span></label>
-          <div class="input-with-clear">
-            <input type="text" id="originCountry" value="SL (479)" placeholder="e.g., SL (479) or blank" oninput="renderAll()" />
-            <button type="button" class="clear-btn" onclick="clearField('originCountry'); renderAll();" title="Clear">×</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="retailPrice">MRP / Retail Price <span class="opt-tag">(Optional • Blank if none)</span></label>
-          <div class="input-with-clear">
-            <input type="text" id="retailPrice" value="" placeholder="e.g., Rs. 450" oninput="renderAll()" />
-            <button type="button" class="clear-btn" onclick="clearField('retailPrice'); renderAll();" title="Clear">×</button>
+            <input type="text" id="commonOrigin" value="SL (479)" placeholder="SL (479)" oninput="renderAll()" />
+            <button type="button" class="clear-btn" onclick="clearField('commonOrigin'); renderAll();" title="Clear">×</button>
           </div>
         </div>
       </div>
 
       <div class="quick-presets">
-        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; align-self:center;">Quick Controls:</span>
-        <button type="button" class="chip" onclick="setExpiryPlusMonths(6); renderAll();">+6M EXP</button>
-        <button type="button" class="chip" onclick="setExpiryPlusMonths(12); renderAll();">+12M EXP</button>
-        <button type="button" class="chip" onclick="clearField('expiryDate'); renderAll();">Clear EXP</button>
-        <button type="button" class="chip" onclick="clearField('gs1Barcode'); renderAll();">Clear GS1</button>
-        <button type="button" class="chip" onclick="clearField('originCountry'); renderAll();">Clear Origin</button>
-        <button type="button" class="chip" onclick="clearField('retailPrice'); renderAll();">Clear Price</button>
-        <button type="button" class="chip" onclick="setTodayDate(); renderAll();">Reset Dates</button>
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">Quick Presets:</span>
+        <button type="button" class="chip" onclick="applyThreeItemMixedPreset()">🌿 3 Items (Pouch / Packet / Bottle + Prices & Dates)</button>
+        <button type="button" class="chip" onclick="applySingle24Preset()">📄 Single Item × 24 (Full A4 Sheet)</button>
+        <button type="button" class="chip" onclick="applyPartial18Preset()">¾ Sheet × 18 Stickers</button>
       </div>
     </div>
 
-    <!-- PRODUCT MIX WITH CUSTOM PER-ROW PRICE & SKU/GS1 -->
+    <!-- 2. INDEPENDENT PRODUCT SETS (ADD AS MANY AS NEEDED) -->
     <div class="card">
       <div class="card-header">
-        <h2>📦 Product Mix & Sticker Quantities</h2>
+        <h2>📦 Product Items / Sets (Independent Price, Weight, Pack, MFG & EXP)</h2>
         <span class="badge">24 Stickers / A4 Page</span>
       </div>
       <p class="section-desc">
-        Enter full product names (e.g., <strong>DEHYDRATED MANGO</strong>, <strong>KARAVILA</strong>, <strong>KARAPINCHA</strong>) and optional per-product Price or GS1/SKU. All encoded barcode text is rendered cleanly without truncation.
+        Click <strong>+ Add Another Item</strong> to keep adding items down the page. Each item has its own <strong>Price, Weight, Packaging Type (Pouch, Packet, Bottle, Box), MFG Date, EXP Date, Batch No, and Sticker Qty</strong>.
       </p>
 
       <div id="variantsContainer"></div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-        <button type="button" class="btn btn-outline" onclick="addVariantRow('MANGO', 'Packet', '100g', 12, '', '')">+ Add Product Row</button>
-        <button type="button" class="chip" onclick="addVariantRow('KARAVILA', 'Packet', '100g', 12, '', '')">+ Karavila (100g × 12)</button>
-        <button type="button" class="chip" onclick="addVariantRow('KARAPINCHA', 'Packet', '100g', 12, '', '')">+ Karapincha (100g × 12)</button>
-        <button type="button" class="chip" onclick="addVariantRow('DEHYDRATED MANGO', 'Packet', '50g', 12, '', '')">+ Dehydrated Mango (50g × 12)</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="btn btn-primary" onclick="addProductSetFromPrevious()">
+          ➡️ Next Item
+        </button>
+        <button type="button" class="chip" onclick="addProductSet({ product: 'KARAVILA', pkg: 'Pouch', weight: '100g', price: 'Rs. 350', batch: 'B01', qty: 12 })">+ Pouch Item</button>
+        <button type="button" class="chip" onclick="addProductSet({ product: 'MANGO', pkg: 'Packet', weight: '150g', price: 'Rs. 450', batch: 'B02', qty: 12 })">+ Packet Item</button>
+        <button type="button" class="chip" onclick="addProductSet({ product: 'HERBAL EXTRACT', pkg: 'Bottle', weight: '250ml', price: 'Rs. 850', batch: 'B03', qty: 12 })">+ Bottle Item</button>
+        <button type="button" class="chip" onclick="addProductSet({ product: 'GIFT ASSORTMENT', pkg: 'Box', weight: '500g', price: 'Rs. 1,450', batch: 'B04', qty: 12 })">+ Box Item</button>
       </div>
 
       <div class="toggle-row">
         <div>
-          <div style="font-weight:700; font-size:0.86rem;">Start each product row on a separate A4 page</div>
-          <div style="font-size:0.75rem; color:var(--text-secondary);">Leave OFF to pack multiple products together onto the same A4 sheet (up to 24 per page)</div>
+          <div style="font-weight:700; font-size:0.86rem;">Start each product item on a separate A4 page</div>
+          <div style="font-size:0.75rem; color:var(--text-secondary);">Leave OFF to flow stickers continuously across A4 pages (24 stickers per page)</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="pageBreakToggle" onchange="renderAll()" />
@@ -849,7 +898,7 @@
       <div class="toggle-row">
         <div>
           <div style="font-weight:700; font-size:0.86rem;">Auto-generate unique Serial Number per sticker</div>
-          <div style="font-size:0.75rem; color:var(--text-secondary);">When ON, each sticker gets an automatic sequential serial (e.g., S001, S002...) inside its barcode and label</div>
+          <div style="font-size:0.75rem; color:var(--text-secondary);">When ON, each sticker gets an automatic sequential serial inside its barcode and label</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="autoSerialToggle" onchange="onAutoSerialToggle()" />
@@ -863,7 +912,7 @@
           <input type="text" id="serialPrefix" value="S" placeholder="e.g., S or SN" oninput="renderAll()" />
         </div>
         <div class="field">
-          <label for="serialStart">Start From Number <span class="opt-tag">(Auto-increments 1, 2, 3...)</span></label>
+          <label for="serialStart">Start From Number <span class="opt-tag">(Auto-increments)</span></label>
           <input type="number" id="serialStart" value="1" min="0" max="999999" oninput="renderAll()" />
         </div>
         <div class="field">
@@ -877,7 +926,7 @@
       </div>
     </div>
 
-    <!-- SUMMARY & EXPORT -->
+    <!-- 3. SUMMARY & EXPORT -->
     <div class="summary-strip">
       <div class="summary-metrics">
         <div class="metric-item">
@@ -885,12 +934,12 @@
           <span class="metric-value" id="totalStickersCount">0</span>
         </div>
         <div class="metric-item">
-          <span class="metric-label">A4 Sheets</span>
+          <span class="metric-label">A4 Print Pages</span>
           <span class="metric-value" id="totalPagesCount">0</span>
         </div>
         <div class="metric-item">
           <span class="metric-label">Barcode Format</span>
-          <span class="metric-value neutral" id="activeFormatBadge">Code 128 (High-DPI)</span>
+          <span class="metric-value neutral" id="activeFormatBadge">Code 128</span>
         </div>
       </div>
       <button type="button" class="btn btn-accent" onclick="downloadA4PDF()" id="downloadPdfBtn">
@@ -898,14 +947,14 @@
       </button>
     </div>
 
-    <!-- LIVE PREVIEW -->
+    <!-- 4. LIVE A4 PRINT PREVIEW -->
     <div class="card">
       <div class="card-header">
         <h2>🖨️ Live A4 Print Sheet Preview</h2>
-        <span class="badge">210 × 297 mm • 3×8 Grid</span>
+        <span class="badge">210 × 297 mm • 3×8 (24 / Page)</span>
       </div>
       <p class="section-desc">
-        Every barcode is generated with high quiet-zone margins and crisp black bars so scanner apps and laser/POS scanners read the exact string shown below each barcode.
+        Every A4 sheet holds up to <strong>24 stickers (3 columns × 8 rows)</strong>. Additional stickers automatically flow onto Page 2, Page 3, and so on in both preview and PDF export.
       </p>
       <div id="previewContainer" class="preview-wrapper" style="text-align:center;"></div>
     </div>
@@ -933,18 +982,53 @@
   const STICKER_W_MM = (A4_WIDTH_MM - 2 * MARGIN_MM) / COLS;
   const STICKER_H_MM = (A4_HEIGHT_MM - 2 * MARGIN_MM) / ROWS;
 
+  const PACKAGING_OPTIONS = ["Pouch", "Packet", "Bottle", "Box", "Jar", "Can", "Sachet"];
+
   let isAdminAuthenticated = false;
   let lockedCompanyState = "VIJALI (DULACHEM)";
   let variantIdCounter = 0;
   const barcodeImageCache = {};
 
+  function getTodayISO() {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function addMonthsToISO(isoDate, monthsToAdd) {
+    if (!isoDate) return "";
+    const parts = isoDate.split("-");
+    if (parts.length !== 3) return "";
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    const d = new Date(year, month + monthsToAdd, day);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
-    setTodayDate();
     applyCompanyFromHash();
     enforceCompanyLock();
 
-    addVariantRow("MANGO", "Packet", "100g", 12, "", "");
-    addVariantRow("KARAVILA", "Packet", "100g", 12, "", "");
+    const today = getTodayISO();
+    const exp6m = addMonthsToISO(today, 6);
+
+    addProductSet({
+      product: "MANGO",
+      pkg: "Packet",
+      weight: "100g",
+      price: "Rs. 450",
+      mfg: today,
+      exp: exp6m,
+      batch: "B01",
+      gs1: "",
+      qty: 10
+    });
 
     renderAll();
   });
@@ -1000,59 +1084,30 @@
     observer.observe(companyInput, { attributes: true, attributeFilter: ["readonly", "value", "disabled"] });
   }
 
-  function setTodayDate() {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const dd = String(today.getDate()).padStart(2, "0");
-    document.getElementById("prodDate").value = `${yyyy}-${mm}-${dd}`;
-    setExpiryPlusMonths(6);
-  }
-
-  function setExpiryPlusMonths(monthsToAdd) {
-    const prodVal = document.getElementById("prodDate").value;
-    const baseDate = prodVal ? new Date(prodVal + "T00:00:00") : new Date();
-    if (isNaN(baseDate.getTime())) return;
-    const expDate = new Date(baseDate.getFullYear(), baseDate.getMonth() + monthsToAdd, baseDate.getDate());
-    const yyyy = expDate.getFullYear();
-    const mm = String(expDate.getMonth() + 1).padStart(2, "0");
-    const dd = String(expDate.getDate()).padStart(2, "0");
-    document.getElementById("expiryDate").value = `${yyyy}-${mm}-${dd}`;
-  }
-
-  function onMfgDateChange() {
-    const expEl = document.getElementById("expiryDate");
-    if (!expEl.value) {
-      setExpiryPlusMonths(6);
-    }
-    renderAll();
-  }
-
-  function onAutoSerialToggle() {
-    const enabled = document.getElementById("autoSerialToggle").checked;
-    const box = document.getElementById("serialSettingsBox");
-    if (enabled) {
-      box.classList.remove("hidden");
-    } else {
-      box.classList.add("hidden");
-    }
-    renderAll();
-  }
-
-  function formatSerial(num, prefix, digits) {
-    const cleanPrefix = sanitizeCode128(prefix || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    const padLen = Math.max(1, parseInt(digits, 10) || 3);
-    const numStr = String(Math.max(0, parseInt(num, 10) || 0)).padStart(padLen, "0");
-    return `${cleanPrefix}${numStr}`;
-  }
-
   function clearField(id) {
-    if (id === "companyName") return;
     const el = document.getElementById(id);
-    if (el && !el.readOnly) {
-      el.value = "";
-      el.focus();
+    if (el) el.value = "";
+  }
+
+  /* Admin Controls */
+  function toggleAdminModal() {
+    const loginView = document.getElementById("adminLoginView");
+    const studioView = document.getElementById("adminStudioView");
+    if (isAdminAuthenticated) {
+      studioView.classList.toggle("hidden");
+      loginView.classList.add("hidden");
+    } else {
+      loginView.classList.toggle("hidden");
+      studioView.classList.add("hidden");
+      if (!loginView.classList.contains("hidden")) {
+        document.getElementById("adminUser").focus();
+      }
     }
+  }
+
+  function closeAdminLogin() {
+    document.getElementById("adminLoginView").classList.add("hidden");
+    document.getElementById("loginError").classList.add("hidden");
   }
 
   function togglePasswordVisibility() {
@@ -1067,57 +1122,16 @@
     }
   }
 
-  function toggleAdminModal() {
-    if (isAdminAuthenticated) {
-      const studio = document.getElementById("adminStudioView");
-      const client = document.getElementById("clientView");
-      const btn = document.getElementById("headerModeBtn");
-      if (studio.classList.contains("hidden")) {
-        studio.classList.remove("hidden");
-        client.classList.add("hidden");
-        btn.textContent = "Preview Client App";
-      } else {
-        studio.classList.add("hidden");
-        client.classList.remove("hidden");
-        btn.textContent = "Admin Link Studio";
-      }
-      return;
-    }
-
-    const loginView = document.getElementById("adminLoginView");
-    loginView.classList.toggle("hidden");
-    document.getElementById("loginError").classList.add("hidden");
-    if (!loginView.classList.contains("hidden")) {
-      const userEl = document.getElementById("adminUser");
-      const passEl = document.getElementById("adminPass");
-      userEl.value = "";
-      passEl.value = "";
-      passEl.type = "password";
-      document.getElementById("passVisibilityBtn").textContent = "🙈";
-      userEl.focus();
-    }
-  }
-
-  function closeAdminLogin() {
-    document.getElementById("adminUser").value = "";
-    document.getElementById("adminPass").value = "";
-    document.getElementById("adminLoginView").classList.add("hidden");
-  }
-
   function handleAdminLogin() {
-    const user = document.getElementById("adminUser").value.trim().toLowerCase();
-    const pass = document.getElementById("adminPass").value.trim().toLowerCase();
+    const u = document.getElementById("adminUser").value.trim();
+    const p = document.getElementById("adminPass").value;
     const err = document.getElementById("loginError");
-
-    if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+    if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {
       isAdminAuthenticated = true;
       err.classList.add("hidden");
-      document.getElementById("adminUser").value = "";
-      document.getElementById("adminPass").value = "";
       document.getElementById("adminLoginView").classList.add("hidden");
-      document.getElementById("clientView").classList.add("hidden");
       document.getElementById("adminStudioView").classList.remove("hidden");
-      document.getElementById("headerModeBtn").textContent = "Preview Client App";
+      document.getElementById("headerModeBtn").textContent = "Admin Studio";
     } else {
       err.classList.remove("hidden");
     }
@@ -1125,31 +1139,33 @@
 
   function handleAdminLogout() {
     isAdminAuthenticated = false;
+    document.getElementById("adminPass").value = "";
     document.getElementById("adminStudioView").classList.add("hidden");
-    document.getElementById("clientView").classList.remove("hidden");
     document.getElementById("headerModeBtn").textContent = "Admin Login";
   }
 
   function onStudioCompanyChange() {
-    document.getElementById("waSendSwitch").checked = false;
+    const box = document.getElementById("generatedLinkBox");
+    if (box) box.style.display = "none";
+  }
+
+  function buildClientShareUrl(companyName) {
+    const base = window.location.href.split("#")[0];
+    return `${base}#c=${encodeURIComponent(companyName.trim())}`;
   }
 
   function generateClientLink() {
-    const rawName = document.getElementById("studioCompanyInput").value.trim();
-    if (!rawName) {
-      alert("Please enter the customer's Company / Brand Name first.");
-      document.getElementById("studioCompanyInput").focus();
+    const input = document.getElementById("studioCompanyInput");
+    const name = (input.value || "").trim();
+    if (!name) {
+      alert("Please enter a Customer Company / Brand Name first.");
+      input.focus();
       return;
     }
-
-    const baseUrl = window.location.href.split("#")[0];
-    const encoded = encodeURIComponent(rawName);
-    const fullLink = `${baseUrl}#c=${encoded}`;
-
+    const url = buildClientShareUrl(name);
     const linkEl = document.getElementById("activeClientLink");
-    linkEl.href = fullLink;
-    linkEl.textContent = fullLink;
-
+    linkEl.href = url;
+    linkEl.textContent = url;
     document.getElementById("waSendSwitch").checked = false;
     document.getElementById("generatedLinkBox").style.display = "block";
   }
@@ -1157,282 +1173,422 @@
   function handleWhatsAppSwitch(checkbox) {
     if (checkbox.checked) {
       openWhatsAppShare();
+      setTimeout(() => { checkbox.checked = false; }, 600);
     }
   }
 
   function openWhatsAppShare() {
-    const linkEl = document.getElementById("activeClientLink");
-    const company = document.getElementById("studioCompanyInput").value.trim();
-    if (!linkEl.href || linkEl.href === "#") {
-      generateClientLink();
-    }
-    const finalUrl = document.getElementById("activeClientLink").href;
-    const message =
-      `VIJALI (DULACHEM) — Barcode Generator Link
-` +
-      `Company: ${company}
+    const name = (document.getElementById("studioCompanyInput").value || "").trim();
+    const url = name ? buildClientShareUrl(name) : window.location.href;
+    const msg = `Hello ${name || "Client"}, here is your VIJALI (DULACHEM) Smart Batch & GS1 Barcode Studio link:
+${url}
 
-` +
-      `Open your dedicated barcode sticker generator here:
-${finalUrl}
-
-` +
-      `Support / Contact: ${OWNER_WHATSAPP_DISPLAY}`;
-
-    window.open(`https://wa.me/${OWNER_WHATSAPP_INTL}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+Support: ${OWNER_WHATSAPP_DISPLAY}`;
+    const waUrl = `https://wa.me/${OWNER_WHATSAPP_INTL}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, "_blank", "noopener");
   }
 
-  function addVariantRow(
-    defaultProduct = "MANGO",
-    defaultPkg = "Packet",
-    defaultWeight = "100g",
-    defaultQty = 12,
-    defaultPrice = "",
-    defaultCode = ""
-  ) {
-    variantIdCounter++;
-    const rowId = `variant_${variantIdCounter}`;
-    const container = document.getElementById("variantsContainer");
+  /* Product Item Sets */
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
 
-    const row = document.createElement("div");
-    row.className = "variant-row";
-    row.id = rowId;
-    row.innerHTML = `
-      <div class="field row-item-full">
-        <label>Product / Item <span class="req-star">*</span></label>
-        <input type="text" class="var-product" value="${escapeHtml(defaultProduct)}" placeholder="e.g. MANGO, KARAVILA" oninput="renderAll()" />
+  function addProductSet(opts = {}) {
+    variantIdCounter += 1;
+    const id = variantIdCounter;
+    const today = getTodayISO();
+    const product = opts.product !== undefined ? opts.product : "PRODUCT";
+    const pkg = PACKAGING_OPTIONS.includes(opts.pkg) ? opts.pkg : "Pouch";
+    const weight = opts.weight !== undefined ? opts.weight : "100g";
+    const price = opts.price !== undefined ? opts.price : "Rs. 350";
+    const mfg = opts.mfg !== undefined ? opts.mfg : today;
+    const exp = opts.exp !== undefined ? opts.exp : addMonthsToISO(mfg, 6);
+    const batch = opts.batch !== undefined ? opts.batch : `B${String(id).padStart(2, "0")}`;
+    const gs1 = opts.gs1 !== undefined ? opts.gs1 : "";
+    const qty = opts.qty !== undefined ? opts.qty : 12;
+
+    const optionsHtml = PACKAGING_OPTIONS.map(opt =>
+      `<option value="${opt}" ${opt === pkg ? "selected" : ""}>${opt}</option>`
+    ).join("");
+
+    const container = document.getElementById("variantsContainer");
+    const block = document.createElement("div");
+    block.className = "item-block";
+    block.id = `item-block-${id}`;
+
+    block.innerHTML = `
+      <div class="item-block-header">
+        <span class="item-title-pill" id="item-pill-${id}">Item #${id} • ${escapeAttr(product || "Unnamed")} (${escapeAttr(pkg)})</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn-mini" onclick="setItemExpiryMonths(${id}, 6)" title="Set EXP +6 Months from MFG">+6M EXP</button>
+          <button type="button" class="btn-mini" onclick="setItemExpiryMonths(${id}, 12)" title="Set EXP +12 Months from MFG">+12M EXP</button>
+          <button type="button" class="btn-mini" onclick="duplicateProductSet(${id})" title="Duplicate this item row">Duplicate</button>
+          <button type="button" class="btn-danger-sm" onclick="removeProductSet(${id})">Remove</button>
+        </div>
       </div>
-      <div class="field">
-        <label>Packaging <span class="opt-tag">(Opt)</span></label>
-        <select class="var-pkg" onchange="renderAll()">
-          <option value="Packet" ${defaultPkg === "Packet" ? "selected" : ""}>Packet</option>
-          <option value="Bottle" ${defaultPkg === "Bottle" ? "selected" : ""}>Bottle</option>
-          <option value="Pouch" ${defaultPkg === "Pouch" ? "selected" : ""}>Pouch</option>
-          <option value="Jar" ${defaultPkg === "Jar" ? "selected" : ""}>Jar</option>
-          <option value="" ${defaultPkg === "" ? "selected" : ""}>None</option>
-        </select>
+
+      <div class="item-grid-row1">
+        <div class="field">
+          <label>Product Name <span class="req-star">*</span></label>
+          <input type="text" class="v-product" value="${escapeAttr(product)}" placeholder="e.g., KARAVILA / MANGO" oninput="updateItemPill(${id}); renderAll();" />
+        </div>
+
+        <div class="field">
+          <label>Packaging Type <span class="req-star">*</span></label>
+          <select class="v-pkg" onchange="updateItemPill(${id}); renderAll();">
+            ${optionsHtml}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Weight / Volume</label>
+          <input type="text" class="v-weight" value="${escapeAttr(weight)}" placeholder="e.g., 100g / 250ml" oninput="renderAll();" />
+        </div>
+
+        <div class="field">
+          <label>Price <span class="req-star">*</span></label>
+          <input type="text" class="v-price" value="${escapeAttr(price)}" placeholder="e.g., Rs. 350" oninput="renderAll();" />
+        </div>
+
+        <div class="field">
+          <label>Sticker Qty <span class="req-star">*</span></label>
+          <input type="number" class="v-qty" value="${qty}" min="1" max="240" oninput="renderAll();" />
+        </div>
       </div>
-      <div class="field">
-        <label>Weight <span class="opt-tag">(Opt)</span></label>
-        <input type="text" class="var-weight" value="${escapeHtml(defaultWeight)}" placeholder="100g" oninput="renderAll()" />
-      </div>
-      <div class="field">
-        <label>Row Price/SKU <span class="opt-tag">(Opt)</span></label>
-        <input type="text" class="var-extra" value="${escapeHtml(defaultPrice || defaultCode)}" placeholder="Rs. 450 / SKU" oninput="renderAll()" />
-      </div>
-      <div class="field">
-        <label>Stickers <span class="req-star">*</span></label>
-        <input type="number" class="var-qty" value="${defaultQty}" min="0" max="2000" oninput="renderAll()" />
-      </div>
-      <div class="row-remove-wrap">
-        <button type="button" class="btn-danger-sm" onclick="removeVariantRow('${rowId}')" title="Remove Row">✕</button>
+
+      <div class="item-grid-row2">
+        <div class="field">
+          <label>MFG Date</label>
+          <input type="date" class="v-mfg" value="${escapeAttr(mfg)}" onchange="renderAll();" />
+        </div>
+
+        <div class="field">
+          <label>EXP Date</label>
+          <input type="date" class="v-exp" value="${escapeAttr(exp)}" onchange="renderAll();" />
+        </div>
+
+        <div class="field">
+          <label>Batch No</label>
+          <input type="text" class="v-batch" value="${escapeAttr(batch)}" placeholder="e.g., B01" oninput="renderAll();" />
+        </div>
+
+        <div class="field">
+          <label>Item GS1 Override <span class="opt-tag">(Optional)</span></label>
+          <input type="text" class="v-gs1" value="${escapeAttr(gs1)}" placeholder="Uses Common GS1 if blank" oninput="renderAll();" />
+        </div>
       </div>
     `;
-    container.appendChild(row);
+
+    container.appendChild(block);
+    renderAll();
+    if (opts && opts._scrollIntoView) {
+      block.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const prodInput = block.querySelector(".v-product");
+      if (prodInput) setTimeout(() => prodInput.focus(), 180);
+    }
+  }
+
+  function readItemBlock(block) {
+    return {
+      product: (block.querySelector(".v-product")?.value || "").trim(),
+      pkg: block.querySelector(".v-pkg")?.value || "Pouch",
+      weight: (block.querySelector(".v-weight")?.value || "").trim(),
+      price: (block.querySelector(".v-price")?.value || "").trim(),
+      qty: Math.max(1, parseInt(block.querySelector(".v-qty")?.value || "1", 10) || 1),
+      mfg: block.querySelector(".v-mfg")?.value || "",
+      exp: block.querySelector(".v-exp")?.value || "",
+      batch: (block.querySelector(".v-batch")?.value || "").trim(),
+      gs1: (block.querySelector(".v-gs1")?.value || "").trim()
+    };
+  }
+
+  function addProductSetFromPrevious() {
+    const blocks = Array.from(document.querySelectorAll(".item-block"));
+    const nextNum = blocks.length + 1;
+    const today = getTodayISO();
+    addProductSet({
+      product: "",
+      pkg: "Pouch",
+      weight: "",
+      price: "",
+      mfg: today,
+      exp: addMonthsToISO(today, 6),
+      batch: `B${String(nextNum).padStart(2, "0")}`,
+      gs1: "",
+      qty: 10,
+      _scrollIntoView: true
+    });
+  }
+
+  function duplicateProductSet(id) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const data = readItemBlock(block);
+    addProductSet({
+      ...data,
+      product: data.product ? `${data.product} COPY` : ""
+    });
+  }
+
+  function setItemExpiryMonths(id, months) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const mfgInput = block.querySelector(".v-mfg");
+    const expInput = block.querySelector(".v-exp");
+    const baseDate = mfgInput.value || getTodayISO();
+    if (!mfgInput.value) mfgInput.value = baseDate;
+    expInput.value = addMonthsToISO(baseDate, months);
     renderAll();
   }
 
-  function removeVariantRow(rowId) {
-    const container = document.getElementById("variantsContainer");
-    if (container.children.length <= 1) {
-      alert("At least one product row is required.");
+  function updateItemPill(id) {
+    const block = document.getElementById(`item-block-${id}`);
+    const pill = document.getElementById(`item-pill-${id}`);
+    if (!block || !pill) return;
+    const prod = (block.querySelector(".v-product").value || "").trim() || "Unnamed";
+    const pkg = block.querySelector(".v-pkg").value || "Pouch";
+    pill.textContent = `Item #${id} • ${prod} (${pkg})`;
+  }
+
+  function removeProductSet(id) {
+    const block = document.getElementById(`item-block-${id}`);
+    if (!block) return;
+    const totalBlocks = document.querySelectorAll(".item-block").length;
+    if (totalBlocks <= 1) {
+      alert("At least one product item must remain on the sheet.");
       return;
     }
-    const el = document.getElementById(rowId);
-    if (el) el.remove();
+    block.remove();
     renderAll();
   }
 
-  function sanitizeCode128(str) {
-    return (str || "")
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .replace(/[^ -~]/g, "")
-      .trim();
+  /* Presets */
+  function clearAllItemBlocks() {
+    document.getElementById("variantsContainer").innerHTML = "";
+    variantIdCounter = 0;
   }
 
-  // Compute valid EAN-13 check digit for 12-digit input
-  function calcEan13CheckDigit(twelveDigits) {
+  function applyThreeItemMixedPreset() {
+    clearAllItemBlocks();
+    const today = getTodayISO();
+    addProductSet({
+      product: "KARAVILA",
+      pkg: "Pouch",
+      weight: "100g",
+      price: "Rs. 350",
+      mfg: today,
+      exp: addMonthsToISO(today, 6),
+      batch: "B01",
+      qty: 8
+    });
+    addProductSet({
+      product: "MANGO",
+      pkg: "Packet",
+      weight: "150g",
+      price: "Rs. 450",
+      mfg: today,
+      exp: addMonthsToISO(today, 9),
+      batch: "B02",
+      qty: 8
+    });
+    addProductSet({
+      product: "BOTANICAL TONIC",
+      pkg: "Bottle",
+      weight: "250ml",
+      price: "Rs. 950",
+      mfg: today,
+      exp: addMonthsToISO(today, 12),
+      batch: "B03",
+      qty: 8
+    });
+    renderAll();
+  }
+
+  function applySingle24Preset() {
+    clearAllItemBlocks();
+    const today = getTodayISO();
+    addProductSet({
+      product: "KARAVILA",
+      pkg: "Pouch",
+      weight: "100g",
+      price: "Rs. 350",
+      mfg: today,
+      exp: addMonthsToISO(today, 6),
+      batch: "B01",
+      qty: 24
+    });
+    renderAll();
+  }
+
+  function applyPartial18Preset() {
+    clearAllItemBlocks();
+    const today = getTodayISO();
+    addProductSet({
+      product: "KARAVILA",
+      pkg: "Packet",
+      weight: "100g",
+      price: "Rs. 350",
+      mfg: today,
+      exp: addMonthsToISO(today, 6),
+      batch: "B01",
+      qty: 18
+    });
+    renderAll();
+  }
+
+  function onAutoSerialToggle() {
+    const enabled = document.getElementById("autoSerialToggle").checked;
+    const box = document.getElementById("serialSettingsBox");
+    if (enabled) {
+      box.classList.remove("hidden");
+    } else {
+      box.classList.add("hidden");
+    }
+    renderAll();
+  }
+
+  /* EAN-13 & Barcode Generator */
+  function calculateEan13CheckDigit(twelveDigits) {
     let sum = 0;
     for (let i = 0; i < 12; i++) {
-      const d = parseInt(twelveDigits[i], 10);
-      sum += (i % 2 === 0) ? d : d * 3;
+      const digit = parseInt(twelveDigits[i], 10);
+      sum += (i % 2 === 0) ? digit : digit * 3;
     }
     return String((10 - (sum % 10)) % 10);
   }
 
-  function normalizeEan13(rawDigits) {
-    const digits = (rawDigits || "").replace(/\D/g, "");
+  function normalizeEan13(rawGs1) {
+    const digits = (rawGs1 || "").replace(/\D/g, "");
     if (digits.length === 13) {
-      const expected = calcEan13CheckDigit(digits.slice(0, 12));
+      const expected = calculateEan13CheckDigit(digits.slice(0, 12));
       return digits[12] === expected ? digits : digits.slice(0, 12) + expected;
     }
     if (digits.length === 12) {
-      return digits + calcEan13CheckDigit(digits);
+      return digits + calculateEan13CheckDigit(digits);
     }
     return null;
   }
 
-  // Clean, scanner-friendly barcode payload without cutting off batch or expiry
-  function buildBarcodeSpec(company, material, pkgType, weight, dateStr, expStr, batch, gs1Code, serialStr = "") {
-    const cleanGs1 = (gs1Code || "").replace(/\s+/g, "");
-    const ean13 = normalizeEan13(cleanGs1);
-    const batchCode = sanitizeCode128(batch).toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 10) || "B01";
-    const expCode = (expStr || "").replace(/-/g, "").slice(0, 8);
-    const dateCode = (dateStr || "").replace(/-/g, "").slice(0, 8) || "20261215";
-
-    if (ean13 && !expCode && batchCode === "B01" && !serialStr) {
-      return { format: "EAN13", value: ean13 };
-    }
-
-    const basePrefix = ean13
-      ? ean13
-      : (() => {
-          const compShort = sanitizeCode128(company).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || "VIJALI";
-          const matShort = sanitizeCode128(material).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) || "ITEM";
-          const pkgShort = pkgType ? (pkgType.toLowerCase().includes("bottle") ? "BTL" : pkgType.toUpperCase().slice(0, 3)) : "";
-          const wtShort = sanitizeCode128(weight).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
-          return [compShort, matShort, `${pkgShort}${wtShort}`].filter(Boolean).join("-");
-        })();
-
-    const tail = [dateCode, expCode ? `E${expCode}` : "", batchCode, serialStr || ""].filter(Boolean).join("-");
-    return {
-      format: "CODE128",
-      value: `${basePrefix}-${tail}`
-    };
-  }
-
-  function getBarcodeDataURL(spec) {
-    const cacheKey = `${spec.format}::${spec.value}`;
+  function getBarcodeDataUrl(payload, format) {
+    const cacheKey = `${format}::${payload}`;
     if (barcodeImageCache[cacheKey]) {
       return barcodeImageCache[cacheKey];
     }
     const canvas = document.getElementById("barcodeCanvas");
     try {
-      if (spec.format === "EAN13") {
-        JsBarcode(canvas, spec.value, {
-          format: "EAN13",
-          lineColor: "#000000",
-          background: "#ffffff",
-          width: 2.5,
-          height: 62,
-          displayValue: false,
-          margin: 12
-        });
-      } else {
-        JsBarcode(canvas, spec.value, {
-          format: "CODE128",
-          lineColor: "#000000",
-          background: "#ffffff",
-          width: 2.1,
-          height: 58,
-          displayValue: false,
-          margin: 12
-        });
-      }
-      const dataUrl = canvas.toDataURL("image/png");
-      barcodeImageCache[cacheKey] = dataUrl;
-      return dataUrl;
+      JsBarcode(canvas, payload, {
+        format: format,
+        width: format === "EAN13" ? 2 : 1.7,
+        height: 46,
+        displayValue: false,
+        margin: 2,
+        background: "#ffffff",
+        lineColor: "#000000"
+      });
+      const url = canvas.toDataURL("image/png");
+      barcodeImageCache[cacheKey] = url;
+      return url;
     } catch (e) {
-      // Fallback to CODE128 if EAN13 fails
-      try {
-        JsBarcode(canvas, spec.value, {
-          format: "CODE128",
-          lineColor: "#000000",
-          background: "#ffffff",
-          width: 2.0,
-          height: 58,
-          displayValue: false,
-          margin: 12
-        });
-        const dataUrl = canvas.toDataURL("image/png");
-        barcodeImageCache[cacheKey] = dataUrl;
-        return dataUrl;
-      } catch (err2) {
-        console.error("Barcode generation error:", err2);
-        return "";
-      }
+      JsBarcode(canvas, payload || "VIJALI-BATCH", {
+        format: "CODE128",
+        width: 1.7,
+        height: 46,
+        displayValue: false,
+        margin: 2,
+        background: "#ffffff",
+        lineColor: "#000000"
+      });
+      const url = canvas.toDataURL("image/png");
+      barcodeImageCache[cacheKey] = url;
+      return url;
     }
   }
 
-  function collectPages() {
-    const company = lockedCompanyState || "VIJALI (DULACHEM)";
-    const dateStr = document.getElementById("prodDate").value || "";
-    const expStr = document.getElementById("expiryDate").value || "";
-    const batch = document.getElementById("batchNumber").value.trim() || "B01";
-    const gs1Code = document.getElementById("gs1Barcode").value.trim() || "";
-    const originCountry = document.getElementById("originCountry").value.trim() || "";
-    const globalPrice = document.getElementById("retailPrice").value.trim() || "";
-    const pageBreakPerRow = document.getElementById("pageBreakToggle").checked;
+  function buildStickersList() {
+    const company = lockedCompanyState;
+    const commonGs1 = (document.getElementById("commonGs1")?.value || "").trim();
+    const origin = (document.getElementById("commonOrigin")?.value || "").trim();
+    const pageBreakPerSet = document.getElementById("pageBreakToggle")?.checked || false;
 
-    const autoSerialOn = document.getElementById("autoSerialToggle").checked;
-    const serialPrefix = document.getElementById("serialPrefix").value;
-    const serialDigits = document.getElementById("serialDigits").value;
-    let nextSerialNum = Math.max(0, parseInt(document.getElementById("serialStart").value, 10) || 1);
+    const autoSerial = document.getElementById("autoSerialToggle")?.checked || false;
+    const serialPrefix = (document.getElementById("serialPrefix")?.value || "").trim();
+    const serialStart = parseInt(document.getElementById("serialStart")?.value || "1", 10) || 0;
+    const serialDigits = parseInt(document.getElementById("serialDigits")?.value || "3", 10) || 3;
 
-    const rows = Array.from(document.querySelectorAll(".variant-row"));
+    const blocks = Array.from(document.querySelectorAll(".item-block"));
     const pages = [];
     let currentPage = [];
-    let totalStickers = 0;
-    let activeFormat = "CODE128";
+    let serialCounter = 0;
 
-    rows.forEach((row) => {
-      const material = row.querySelector(".var-product").value.trim() || "ITEM";
-      const pkg = row.querySelector(".var-pkg").value;
-      const weight = row.querySelector(".var-weight").value.trim() || "";
-      const rowExtra = row.querySelector(".var-extra").value.trim() || "";
-      const qty = Math.max(0, Math.min(2000, parseInt(row.querySelector(".var-qty").value, 10) || 0));
+    blocks.forEach((block) => {
+      const item = readItemBlock(block);
+      const effectiveGs1Raw = item.gs1 || commonGs1;
+      const validEan13 = normalizeEan13(effectiveGs1Raw);
 
-      if (qty === 0) return;
-
-      if (pageBreakPerRow && currentPage.length > 0) {
+      if (pageBreakPerSet && currentPage.length > 0) {
         pages.push(currentPage);
         currentPage = [];
       }
 
-      const pkgShortLabel = pkg ? pkg.split(" ")[0] : "";
-      const priceLabel = rowExtra || globalPrice;
-
-      // Static barcode when autoSerial is OFF
-      const staticSpec = !autoSerialOn
-        ? buildBarcodeSpec(company, material, pkg, weight, dateStr, expStr, batch, gs1Code, "")
-        : null;
-      const staticBarcodeImg = staticSpec ? getBarcodeDataURL(staticSpec) : "";
-      if (staticSpec) activeFormat = staticSpec.format;
-
-      for (let i = 0; i < qty; i++) {
-        if (currentPage.length === STICKERS_PER_PAGE) {
+      for (let i = 0; i < item.qty; i++) {
+        if (currentPage.length >= STICKERS_PER_PAGE) {
           pages.push(currentPage);
           currentPage = [];
         }
 
-        let serialLabel = "";
-        let spec = staticSpec;
-        let barcodeImg = staticBarcodeImg;
-
-        if (autoSerialOn) {
-          serialLabel = formatSerial(nextSerialNum, serialPrefix, serialDigits);
-          nextSerialNum++;
-          spec = buildBarcodeSpec(company, material, pkg, weight, dateStr, expStr, batch, gs1Code, serialLabel);
-          activeFormat = spec.format;
-          barcodeImg = getBarcodeDataURL(spec);
+        let serialStr = "";
+        if (autoSerial) {
+          const numStr = String(serialStart + serialCounter).padStart(serialDigits, "0");
+          serialStr = `${serialPrefix}${numStr}`;
+          serialCounter += 1;
         }
+
+        let barcodeValue = "";
+        let barcodeFormat = "CODE128";
+
+        if (validEan13 && !autoSerial) {
+          barcodeValue = validEan13;
+          barcodeFormat = "EAN13";
+        } else {
+          const parts = [
+            company.replace(/\s+/g, "").slice(0, 8),
+            (item.product || "ITEM").replace(/\s+/g, "").slice(0, 10),
+            item.pkg.slice(0, 3).toUpperCase(),
+            item.batch || "",
+            serialStr || ""
+          ].filter(Boolean);
+          barcodeValue = parts.join("-") || "VIJALI-001";
+          barcodeFormat = "CODE128";
+        }
+
+        const productTitleParts = [item.product || "ITEM", item.pkg, item.weight].filter(Boolean);
+        const productLine = productTitleParts.join(" • ");
+
+        const metaParts = [];
+        if (item.price) metaParts.push(item.price);
+        if (item.batch) metaParts.push(`B:${item.batch}`);
+        if (item.mfg) metaParts.push(`MFG:${item.mfg}`);
+        if (item.exp) metaParts.push(`EXP:${item.exp}`);
+        if (origin) metaParts.push(origin);
+        const metaLine = metaParts.join(" | ");
+
+        const humanParts = [barcodeValue];
+        if (serialStr && validEan13) humanParts.push(`SN:${serialStr}`);
+        const humanText = humanParts.join(" ");
 
         currentPage.push({
           company,
-          material,
-          pkgShortLabel,
-          weight,
-          dateStr,
-          expStr,
-          batch,
-          serialLabel,
-          originCountry,
-          priceLabel,
-          codeValue: spec.value,
-          barcodeImg
+          productLine,
+          metaLine,
+          barcodeValue,
+          barcodeFormat,
+          humanText,
+          barcodeDataUrl: getBarcodeDataUrl(barcodeValue, barcodeFormat)
         });
-        totalStickers++;
       }
     });
 
@@ -1440,193 +1596,134 @@ ${finalUrl}
       pages.push(currentPage);
     }
 
-    return { pages, totalStickers, activeFormat };
+    return pages;
   }
 
   function renderAll() {
-    const { pages, totalStickers, activeFormat } = collectPages();
-    document.getElementById("totalStickersCount").textContent = totalStickers;
-    document.getElementById("totalPagesCount").textContent = pages.length;
-    document.getElementById("activeFormatBadge").textContent =
-      activeFormat === "EAN13" ? "EAN-13 (POS Ready)" : "Code 128 (Full Batch)";
+    const pages = buildStickersList();
+    const totalStickers = pages.reduce((acc, pg) => acc + pg.length, 0);
 
-    const previewContainer = document.getElementById("previewContainer");
-    previewContainer.innerHTML = "";
+    document.getElementById("totalStickersCount").textContent = String(totalStickers);
+    document.getElementById("totalPagesCount").textContent = String(pages.length);
 
-    if (pages.length === 0) {
-      previewContainer.innerHTML = `<p style="text-align:center; color:var(--text-secondary); padding:24px;">Enter a sticker quantity greater than 0 to preview A4 sheets.</p>`;
+    const anyEan = pages.some(pg => pg.some(st => st.barcodeFormat === "EAN13"));
+    const anyCode128 = pages.some(pg => pg.some(st => st.barcodeFormat === "CODE128"));
+    let badgeText = "Code 128";
+    if (anyEan && anyCode128) badgeText = "EAN-13 + Code 128";
+    else if (anyEan) badgeText = "GS1 EAN-13";
+    document.getElementById("activeFormatBadge").textContent = badgeText;
+
+    renderPreview(pages);
+  }
+
+  function renderPreview(pages) {
+    const container = document.getElementById("previewContainer");
+    if (!pages.length) {
+      container.innerHTML = `<div style="padding:28px; color:#475569; font-weight:600;">Add at least one item with quantity ≥ 1 to preview stickers.</div>`;
       return;
     }
 
-    pages.forEach((pageStickers, pageIndex) => {
-      const label = document.createElement("div");
-      label.className = "page-label";
-      label.textContent = `A4 Sheet ${pageIndex + 1} of ${pages.length} • ${pageStickers.length} / 24 Stickers`;
-      previewContainer.appendChild(label);
-
-      const pageDiv = document.createElement("div");
-      pageDiv.className = "a4-preview-page";
-
-      const gridDiv = document.createElement("div");
-      gridDiv.className = "sticker-grid-preview";
-
+    container.innerHTML = pages.map((stickers, pageIdx) => {
+      let cellsHtml = "";
       for (let slot = 0; slot < STICKERS_PER_PAGE; slot++) {
-        const cell = document.createElement("div");
-        const st = pageStickers[slot];
+        const st = stickers[slot];
         if (!st) {
-          cell.className = "sticker-cell empty";
+          cellsHtml += `<div class="sticker-cell empty"></div>`;
         } else {
-          cell.className = "sticker-cell";
-          const packStr = [st.pkgShortLabel, st.weight].filter(Boolean).join(" ");
-          const line2Parts = [st.material, packStr, st.priceLabel, st.originCountry].filter(Boolean);
-          const line3Parts = [
-            st.dateStr ? `MFG:${st.dateStr}` : "",
-            st.expStr ? `EXP:${st.expStr}` : "",
-            st.batch ? `B:${st.batch}` : "",
-            st.serialLabel ? `SN:${st.serialLabel}` : ""
-          ].filter(Boolean);
-
-          cell.innerHTML = `
-            <div class="st-company">${escapeHtml(st.company)}</div>
-            <div class="st-meta">${escapeHtml(line2Parts.join(" | "))}</div>
-            <div class="st-meta">${escapeHtml(line3Parts.join(" "))}</div>
-            <img class="st-barcode-img" src="${st.barcodeImg}" alt="Barcode" />
-            <div class="st-human">${escapeHtml(st.codeValue)}</div>
+          cellsHtml += `
+            <div class="sticker-cell">
+              <div class="st-company">${escapeAttr(st.company)}</div>
+              <div class="st-product-line">${escapeAttr(st.productLine)}</div>
+              ${st.metaLine ? `<div class="st-meta">${escapeAttr(st.metaLine)}</div>` : ""}
+              <img class="st-barcode-img" src="${st.barcodeDataUrl}" alt="${escapeAttr(st.barcodeValue)}" />
+              <div class="st-human">${escapeAttr(st.humanText)}</div>
+            </div>
           `;
         }
-        gridDiv.appendChild(cell);
       }
 
-      pageDiv.appendChild(gridDiv);
-      previewContainer.appendChild(pageDiv);
-    });
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  // Fit text dynamically inside sticker width so human-readable barcode text never clips
-  function drawFittedCenteredText(doc, text, centerX, y, maxWidthMM, fontName, fontStyle, initialSize) {
-    const str = String(text || "");
-    if (!str) return;
-    let size = initialSize;
-    doc.setFont(fontName, fontStyle);
-    doc.setFontSize(size);
-    while (size > 4.0 && doc.getTextWidth(str) > maxWidthMM) {
-      size -= 0.25;
-      doc.setFontSize(size);
-    }
-    doc.text(str, centerX, y, { align: "center" });
+      return `
+        <div class="page-label">A4 Page ${pageIdx + 1} of ${pages.length} (${stickers.length} / ${STICKERS_PER_PAGE} Stickers)</div>
+        <div class="a4-preview-page">
+          <div class="sticker-grid-preview">
+            ${cellsHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
   function downloadA4PDF() {
-    const { pages, totalStickers } = collectPages();
-    if (totalStickers === 0) {
-      alert("Please add at least 1 sticker before generating the A4 PDF.");
+    const pages = buildStickersList();
+    if (!pages.length) {
+      alert("No stickers to export. Please add at least one item.");
       return;
     }
 
-    const btn = document.getElementById("downloadPdfBtn");
-    const origText = btn.textContent;
-    btn.textContent = "⏳ Generating A4 PDF...";
-    btn.disabled = true;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4"
+    });
 
-    setTimeout(() => {
-      try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({
-          orientation: "portrait",
-          unit: "mm",
-          format: [A4_WIDTH_MM, A4_HEIGHT_MM]
-        });
-
-        const textMaxW = STICKER_W_MM - 4.0; // 60 mm safe width inside 64 mm sticker
-
-        pages.forEach((pageStickers, pageIdx) => {
-          if (pageIdx > 0) {
-            doc.addPage([A4_WIDTH_MM, A4_HEIGHT_MM], "portrait");
-          }
-
-          pageStickers.forEach((st, idx) => {
-            const col = idx % COLS;
-            const row = Math.floor(idx / COLS);
-            const x = MARGIN_MM + col * STICKER_W_MM;
-            const y = MARGIN_MM + row * STICKER_H_MM;
-            const centerX = x + STICKER_W_MM / 2;
-
-            doc.setTextColor(0, 0, 0);
-
-            // 1. Locked Company Name
-            drawFittedCenteredText(doc, st.company.toUpperCase(), centerX, y + 3.6, textMaxW, "helvetica", "bold", 7.6);
-
-            // 2. Product + Pack/Weight + Price/SKU + Origin
-            const packStr = [st.pkgShortLabel, st.weight].filter(Boolean).join(" ");
-            const line2 = [st.material, packStr, st.priceLabel, st.originCountry].filter(Boolean).join(" | ");
-            drawFittedCenteredText(doc, line2, centerX, y + 6.7, textMaxW, "helvetica", "bold", 6.0);
-
-            // 3. MFG, EXP & Batch
-            const line3 = [
-              st.dateStr ? `MFG:${st.dateStr}` : "",
-              st.expStr ? `EXP:${st.expStr}` : "",
-              st.batch ? `B:${st.batch}` : "",
-              st.serialLabel ? `SN:${st.serialLabel}` : ""
-            ].filter(Boolean).join(" ");
-            drawFittedCenteredText(doc, line3, centerX, y + 9.5, textMaxW, "helvetica", "normal", 5.6);
-
-            // 4. Crisp High-Contrast Barcode Image
-            const bcWidth = 54;
-            const bcHeight = 16.5;
-            const bcX = x + (STICKER_W_MM - bcWidth) / 2;
-            const bcY = y + 10.6;
-            if (st.barcodeImg) {
-              doc.addImage(st.barcodeImg, "PNG", bcX, bcY, bcWidth, bcHeight);
-            }
-
-            // 5. Full Human-Readable Barcode String (auto-scaled so nothing is cut off)
-            drawFittedCenteredText(doc, st.codeValue, centerX, y + 31.3, textMaxW, "courier", "bold", 5.3);
-          });
-
-          // 0.35mm single shared cut lines
-          doc.setDrawColor(110, 110, 110);
-          doc.setLineWidth(0.35);
-          doc.setLineDashPattern([1.8, 1.4], 0);
-
-          for (let c = 0; c <= COLS; c++) {
-            const gx = MARGIN_MM + c * STICKER_W_MM;
-            doc.line(gx, MARGIN_MM, gx, A4_HEIGHT_MM - MARGIN_MM);
-          }
-
-          for (let r = 0; r <= ROWS; r++) {
-            const gy = MARGIN_MM + r * STICKER_H_MM;
-            doc.line(MARGIN_MM, gy, A4_WIDTH_MM - MARGIN_MM, gy);
-          }
-
-          doc.setLineDashPattern([], 0);
-        });
-
-        const companySlug = (lockedCompanyState || "VIJALI")
-          .replace(/[^a-zA-Z0-9]+/g, "_")
-          .replace(/^_|_$/g, "");
-        const batchSlug = (document.getElementById("batchNumber").value.trim() || "B01")
-          .replace(/[^a-zA-Z0-9]+/g, "_");
-        const dateSlug = (document.getElementById("prodDate").value || "2026").replace(/-/g, "");
-
-        doc.save(`${companySlug}_${batchSlug}_${dateSlug}_A4_Barcodes.pdf`);
-      } catch (err) {
-        console.error(err);
-        alert("Failed to generate PDF: " + err.message);
-      } finally {
-        btn.textContent = origText;
-        btn.disabled = false;
+    pages.forEach((stickers, pageIdx) => {
+      if (pageIdx > 0) {
+        doc.addPage("a4", "portrait");
       }
-    }, 60);
+
+      doc.setDrawColor(190, 198, 210);
+      doc.setLineDashPattern([1.5, 1.5], 0);
+      doc.setLineWidth(0.2);
+
+      for (let r = 0; r <= ROWS; r++) {
+        const y = MARGIN_MM + r * STICKER_H_MM;
+        doc.line(MARGIN_MM, y, A4_WIDTH_MM - MARGIN_MM, y);
+      }
+      for (let c = 0; c <= COLS; c++) {
+        const x = MARGIN_MM + c * STICKER_W_MM;
+        doc.line(x, MARGIN_MM, x, A4_HEIGHT_MM - MARGIN_MM);
+      }
+
+      doc.setLineDashPattern([], 0);
+
+      stickers.forEach((st, idx) => {
+        const col = idx % COLS;
+        const row = Math.floor(idx / COLS);
+        const x0 = MARGIN_MM + col * STICKER_W_MM;
+        const y0 = MARGIN_MM + row * STICKER_H_MM;
+        const cx = x0 + STICKER_W_MM / 2;
+
+        doc.setTextColor(0, 0, 0);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.2);
+        doc.text(st.company.slice(0, 34), cx, y0 + 5.2, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(6.6);
+        doc.text(st.productLine.slice(0, 40), cx, y0 + 9.4, { align: "center" });
+
+        if (st.metaLine) {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(5.4);
+          doc.text(st.metaLine.slice(0, 56), cx, y0 + 13.0, { align: "center" });
+        }
+
+        const barW = STICKER_W_MM - 10;
+        const barH = 11.5;
+        const barX = x0 + 5;
+        const barY = y0 + 14.4;
+        doc.addImage(st.barcodeDataUrl, "PNG", barX, barY, barW, barH);
+
+        doc.setFont("courier", "bold");
+        doc.setFontSize(5.6);
+        doc.text(st.humanText.slice(0, 44), cx, y0 + STICKER_H_MM - 2.6, { align: "center" });
+      });
+    });
+
+    const safeCompany = lockedCompanyState.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    doc.save(`${safeCompany}_A4_Stickers_24perSheet.pdf`);
   }
 </script>
-
 </body>
 </html>
